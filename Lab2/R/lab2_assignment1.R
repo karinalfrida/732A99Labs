@@ -1,5 +1,5 @@
 #Read data from file
-data <- read.csv(r"(C:\Users\jonas\732A99 Machine Learning\732A99Labs\Lab2\data\tecator.csv)")
+data <- read.csv("data/tecator.csv")
 
 #Split data
 n <- nrow(data)
@@ -26,7 +26,7 @@ mse_train <- mean((train_lm$Fat - pred_train)^2)
 mse_test <- mean((test_lm$Fat - pred_test)^2)
 
 mse_train # Gives MSE 0.005709117
-mse_test  # Gives MSE 722.4294 
+mse_test  # Gives MSE 722.4294
 
 # Compared with just guessing
 var(test_lm$Fat) # Gives MSE 167.3707

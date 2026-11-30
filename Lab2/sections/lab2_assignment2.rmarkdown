@@ -1,0 +1,148 @@
+
+```{r}
+#| echo: false
+#| include: false
+# R-script import
+source("R/a2_helpers.R")
+source("R/lab2_assignment2.R")
+```
+
+## Decision trees and logistic regression for bank marketing.
+
+[Note: The variable description in the assignment is not entirely correlated with the actual data set. All variables in the actual data set was used, with the exception of ***duration*** which is not known at the prediction time point. The binary target variable is ***y***. ]
+
+## Data import and partitioning
+The imported data set was then divided into training (`r nrow(a2_train)` observations, 40%), validation (`r nrow(a2_valid)`, 30%) and test (`r nrow(a2_test)`, 30%) sets using the partitioning code from Lecture 1a, slide 26, with `set.seed(12345)`.
+
+Notably, the proportion of "subscribers", i.e., the proportion of y = "yes" is low, `r round(a2_proportions[2],4)` in training data, which means a substantial class imbalance and that a naïve classifier predicting "no" regardless of the predictor values, would achieve an accuracy of  `r round(a2_proportions[1],digits = 4)`.
+
+## Decision tree fittings
+
+The `R tree` package was used for all decision tree tasks in the assignment.
+
+### a) Default settings
+
+Misclassification rate train:  `r round(a2_2a_mcr_train, digits=3)` \
+Misclassification rate validation:** `r round(a2_2a_mcr_valid, digits=3)`
+
+
+### b) Smallest allowed node size = 7000
+
+Misclassification rate train:  `r round(a2_2b_mcr_train, digits=3)` \
+Misclassification rate validation:`r round(a2_2b_mcr_valid, digits=3)`
+
+### c) Minimum deviance = 0.0005
+
+Misclassification rate train: `r round(a2_2c_mcr_train, digits=3)` \
+Misclassification rate validation: `r round(a2_2c_mcr_valid, digits=3)`
+
+In general, increasing the minimum node size restricts splitting, and decreasing the minimum deviance permits splitting of relatively homogeneous nodes.
+
+Model a), default settings model, and b), where the tree size was reduced by increasing the minimum node size, are very similar both in misclassification rate and size (6 vs. 5 terminal nodes). Model c), where minimum deviance was reduced, allowing more node splits, have a slightly lower misclassification rate for training data, but a slightly higher misclassification rate for validation data, compared to model a) and b). Model c) is also substantially more complex with a total of 122 terminal nodes. The lower training misclassification rate but higher validation misclassification rate of model c) suggests overfitting.\
+
+Model b) would be chosen as the best model here, on thegrounds of parsimony.
+
+\clearpage
+## Pruning
+
+The tree model from task 2c) was pruned and candidatetrees with up to 50 leaves were evaluated.
+
+@fig-a23plot relates deviance to number of leaves. Both the total deviance and the deviance per observation were calculated since the number of observations in training and validation sets differs. The gap between training and validation increases with the number of nodes (see the leftmost, deviance per observation graph), indicating increasing overfitting. 
+
+The optimal amount of leaves (i.e., number of leaves correlated to minimum deviance for the validation dat set) is not affected by how deviance was calculated, n = `r a2_3_optimal_size` equally. The bias is lower for a more complex tree, higher for a tree with fewer leaves, while the opposite is true for the variance. The best balance is achieved at the optimum point. 
+
+```{r}
+#| echo: false
+#| label: fig-a23plot
+#| fig-cap: "Training and validation data deviances vs number of leaves (terminal nodes). To the left deviance per observation is shown, to the right the total deviance. The dashed lines marks the optimal amount of leaves (n = 22 for both)."
+
+a2_3_deviance_plot
+```
+
+@fig-a23optimaltree displays (a basic) outline of the optimal tree. Nine explanatory variables (features) are used. Based on their positions in the tree structure, previous campaign outcome (***poutcome***), month of contact (***month***) and contact communication type (***contact***) appear particularly important for prediction. The initial split separates customers with previous positive campaign outcomes from those without. Node probabilities reveals that among the clients in the latter group, contact ***month*** further predicts the subscription probability with higher estimated probability of subscription for those contacted in March, September, October, or December (`r round(a2_3_optimal_tree$frame["5", "yprob"][, "yes"], digits = 3)`) vs. other months (`r round(a2_3_optimal_tree$frame["4", "yprob"][, "yes"], digits = 3)`). ***Contact*** type differentiates in the next step.
+
+Notably, only three of the 22 terminal nodes predict the positive class under the default classification threshold of 0.5, consistent with the class imbalance.
+
+```{r}
+#| echo: false
+#| label: fig-a23optimaltree
+#| fig-align: left
+#| fig-pos: "H"
+#| out-width: "110%"
+#| fig-cap: "Optimal tree (22 terminal nodes). The categorical values displayed at the splits indicate which observations are directed to the left branch."
+
+knitr::include_graphics("a2_3_optimal_tree.jpeg")
+```
+
+## Confusion matrix, accuracy, and F1 score 
+
+Using the chosen optimal tree to predict on test data results in the following confusion matrix, accuracy, F1 score, recall, and precision:
+
+```{r}
+#| echo: false
+#| tab-cap: "Confusion matrix for the optimal tree model (22 terminal nodes) prediciting on test data. Rows are observed values, columns predicted values."
+a2_4_confusion_matrix |> 
+  knitr::kable()
+```
+
+Accuracy = `r round(a2_4_accuracy, digits = 4)`\
+F1 score = `r round(a2_4_F1, digits = 4)`\
+Recall = `r round(a2_4_sens, digits = 4)`\
+Precision = `r round(a2_4_precision, digits = 4)`
+
+The model thus has a rather good precision but the recall is really low.
+
+The model's accuracy (`r round(a2_4_accuracy, digits = 4)`) is only slightly better than the naîve "always-no" classifier (`r round(mean(a2_test$y == "no"),4)`).
+F1 score (the harmonic mean of precision and recall) is the better measure (compared to accuracy) for this situation since it does not incorporate TN, whereas accuracy, which does, is influenced by the high proportion of negatives in data. The model has poor predictive power when it comes to identifying subscribers (using the default classification threshold = 0.5).  
+
+## Loss matrix added
+
+The loss matrix given means the cost of FN is five times as high as the
+cost of a FP prediction. The respective loss incurs complementary probability,
+the conditional probabilities, p and 1-p. The alternatives are equally costly
+when 1-p = 5p, which solves to p = 1/6, which is then the new classification threshold. 
+
+Using the new threshold gives the following confusion matrix and measures:
+
+```{r}
+#| echo: false
+#| tab-cap: "Confusion matrix for test data using a loss matrix.  Rows are observed values, columns predicted values."
+a2_5_confusion_matrix  |> 
+  knitr::kable()
+```
+
+Accuracy = `r round(a2_5_accuracy, digits = 4)`\
+F1 score = `r round(a2_5_F1, digits = 4)`\
+Recall = `r round(a2_5_sens, digits = 4)`\
+Precision = `r round(a2_5_precision, digits = 4)`
+
+Accuracy is slightly lower and precision is lower compared with the previous results (without a specified loss matrix), but both recall and F1 score are markedly better. Lowering the decision threshold makes the classifier more inclined to predict yes, resulting in fewer false negatives at the expense of more false positives. This is consistent with the asymmetric loss matrix, which penalizes false negatives more heavily. 
+
+## ROC (and precision-recall) curves
+
+@fig-a26ROC shows the ROC curves for both the optimal tree model and the logistic regression model. Both models were fitted using the training data and evaluated on the test data using classification thresholds ranging from 0.05 to 0.95 in increments of 0.05. The ROC curves indicate similar discriminatory performance, although the decision tree appears to perform slightly better at intermediate TPR levels.
+
+For comparison, @fig-a26PR shows the precision-recall curves for the models. 
+
+```{r}
+#| echo: false
+#| label: fig-a26ROC
+#| fig-align: center
+#| fig-pos: "H"
+#| out-width: "80%"
+#| fig-cap: "ROC curves for the optimal tree and logistic regression models"
+a2_6_ROC_plot
+```
+
+```{r}
+#| echo: false
+#| label: fig-a26PR
+#| fig-align: center
+#| fig-pos: "H"
+#| out-width: "80%"
+#| fig-cap: "Precision-Recall curves for the optimal tree and logistic regression models"
+a2_6_PR_plot
+```
+
+There are no major differences between the models in the plots, but the precision-recall curve is overall more informative when we are dealing with a substantial class imbalance. For example, the ROC curve indicates a relatively low false positive rate at a TPR of approximately 50% (recall or sensitivity), whereas the precision-recall curve reveals more directly that approximately half of the predicted subscribers are false positives at that recall level.
+

@@ -46,7 +46,7 @@ library(caret)
 
 \clearpage
 # Assignment 2
-<!--  {{< include sections/lab2_assignment2.qmd >}} -->
+{{< include sections/lab2_assignment2.qmd >}}
 
 \clearpage
 # Assignment 3
@@ -55,6 +55,8 @@ library(caret)
 \clearpage
 # Theory
 {{< include sections/lab2_theory.qmd >}}
+
+\clearpage
 
 # Statement of Contribution
 
@@ -93,11 +95,16 @@ conclusions from all assignments were discussed collectively.
 ## Assignment 2
 
 ```{r}
-##| file: R/lab2_assignment2.R
-##| echo: true
-##| eval: false
+#| file: R/a2_helpers.R
+#| echo: true
+#| eval: false
 ```
 
+```{r}
+#| file: R/lab2_assignment2.R
+#| echo: true
+#| eval: false
+```
 
 ## Assignment 3
 

@@ -38,10 +38,13 @@ $$
 
 where $\lambda \geq 0$ is the penalty factor and the intercept $\theta_0$ is not penalised. (`glmnet` uses $\frac{1}{2n}$ instead of $\frac{1}{n}$, which only rescales $\lambda$.)
 
+\clearpage
+
 ## LASSO coefficient paths
 
 ```{r}
 #| label: fig-a1-lasso
+#| echo: false
 #| fig-cap: "LASSO coefficients as a function of the penalty factor. Note that the x-axis shows $-\\log\\lambda$, so the penalty decreases to the right. The top axis shows the number of non-zero coefficients."
 #| fig-height: 4
 plot(a1$fit_lasso, xvar = "lambda", label = TRUE)
@@ -51,10 +54,13 @@ plot(a1$fit_lasso, xvar = "lambda", label = TRUE)
 
 A model with exactly three features is obtained for $\lambda$ between approximately `r round(min(a1_lambda3), 2)` and `r round(max(a1_lambda3), 2)`, for example $\lambda = `r round(a1_lambda3[2], 2)`$ ($\log\lambda \approx `r round(log(a1_lambda3[2]), 2)`$). The selected channels are then `r paste(a1_channels3, collapse = ", ")`.
 
+\clearpage
+
 ## Ridge regression
 
 ```{r}
 #| label: fig-a1-ridge
+#| echo: false
 #| fig-cap: "Ridge coefficients as a function of the penalty factor ($-\\log\\lambda$ on the x-axis)."
 #| fig-height: 4
 plot(a1$fit_ridge, xvar = "lambda", label = TRUE)
@@ -64,10 +70,13 @@ In contrast to LASSO, Ridge never sets any coefficient exactly to zero (@fig-a1-
 
 The conclusion is that LASSO performs variable selection and gives a sparse, more interpretable model, but the choice of which channel to keep within a group of correlated channels is unstable. Ridge does not select variables but gives more stable coefficients.
 
+\clearpage
+
 ## Cross-validation
 
 ```{r}
 #| label: fig-a1-cv
+#| echo: false
 #| fig-cap: "10-fold cross-validation MSE for LASSO as a function of $-\\log\\lambda$, with one standard error bars. The right dashed line marks the optimal $\\lambda$ and the left one the largest $\\lambda$ within one standard error of the minimum."
 #| fig-height: 4
 plot(a1$cv_lasso)
@@ -79,6 +88,7 @@ The optimal penalty is $\lambda = `r round(a1_cv$lambda.min, 4)`$ ($\log\lambda 
 
 ```{r}
 #| label: fig-a1-scatter
+#| echo: false
 #| fig-cap: "True versus predicted fat content for the test data, using the LASSO model with the optimal $\\lambda$. The red line is $y = x$."
 #| fig-height: 4
 plot(a1$y_test, a1$pred_test_lasso,
