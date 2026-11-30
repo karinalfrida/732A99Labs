@@ -1,27 +1,4 @@
----
-fontsize: 11pt
-lang: en
-format:
-  pdf:
-    documentclass: article
-    # include-in-header: lab2_report_preamble.tex
-    pdf-engine: xelatex
-    keep-tex: false
-    toc: false
-    lot: false
-    lof: false
-    number-sections: true
-    number-depth: 3 # change to 2 if preferable
-    geometry:
-      - margin=2.5cm # symmetrical
-  docx: default 
-  html:
-    toc: true
-execute:
-    echo: true          # (false in final version)
-    warning: true       # (false in final version)
-    message: true       # (false in final version)
----
+
 ```{r}
 #| echo: false
 #| include: false
@@ -30,7 +7,7 @@ source("R/a2_helpers.R")
 source("R/lab2_assignment2.R")
 ```
 
-# Decision trees and logistic regression for bank marketing.
+## Decision trees and logistic regression for bank marketing.
 
 [Note: The variable description in the assignment is not entirely correlated with the actual data set. All variables in the actual data set was used, with the exception of ***duration*** which is not known at the prediction time point. The binary target variable is ***y***. ]
 
