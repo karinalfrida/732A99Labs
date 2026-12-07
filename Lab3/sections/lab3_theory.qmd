@@ -1,0 +1,7 @@
+<!-- Assignment 1: Theory. Each answer is at most five sentences and gives the page numbers in the course book (MLFC). -->
+
+## What is the kernel trick?
+
+## What is the purpose of the hyperparameter $C$ in SVMs?
+
+## What do we mean by mini-batch and epoch in neural networks?
