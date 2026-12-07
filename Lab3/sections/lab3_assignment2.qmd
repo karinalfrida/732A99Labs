@@ -1,0 +1,14 @@
+<!-- Assignment 2 -->
+
+```{r}
+#| include: false
+source("R/lab3_assignment2.R")
+```
+
+## Kernel widths
+
+## Forecast with the sum of the kernels
+
+## Forecast with the product of the kernels
+
+## Comparison
