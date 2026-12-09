@@ -40,7 +40,7 @@ library(neuralnet)
 \justifying
 
 # Assignment 1 - Theory
-{{< include sections/lab3_theory.qmd >}}
+<!-- {{< include sections/lab3_theory.qmd >}} -->
 
 \clearpage
 # Assignment 2 - Kernel methods
@@ -48,11 +48,11 @@ library(neuralnet)
 
 \clearpage
 # Assignment 3 - Support vector machines
-{{< include sections/lab3_assignment3.qmd >}}
+<!-- {{< include sections/lab3_assignment3.qmd >}} -->
 
 \clearpage
 # Assignment 4 - Neural networks
-{{< include sections/lab3_assignment4.qmd >}}
+<!-- {{< include sections/lab3_assignment4.qmd >}} -->
 
 \clearpage
 
@@ -82,15 +82,15 @@ Lindholm, A., Wahlström, N., Lindsten, F., & Schön, T. B. (2022). *Machine Lea
 ## Assignment 3
 
 ```{r}
-#| file: R/lab3_assignment3.R
-#| echo: true
-#| eval: false
+##| file: R/lab3_assignment3.R
+##| echo: true
+##| eval: false
 ```
 
 ## Assignment 4
 
 ```{r}
-#| file: R/lab3_assignment4.R
-#| echo: true
-#| eval: false
+##| file: R/lab3_assignment4.R
+##| echo: true
+##| eval: false
 ```

@@ -5,10 +5,134 @@
 source("R/lab3_assignment2.R")
 ```
 
-## Kernel widths
+## Kernel regression
 
-## Forecast with the sum of the kernels
+The temperature at a prediction point $x_*$ is estimated using
+kernel regression, where the observed temperatures $y_i$ are
+weighted according to their similarity to the prediction point:
 
-## Forecast with the product of the kernels
+$$
+\hat{y}(x_*) =
+\frac{\sum_{i \in \mathcal{I}_*} k(x_*, x_i)y_i}
+{\sum_{i \in \mathcal{I}_*} k(x_*, x_i)},
+$$
 
-## Comparison
+where $\mathcal{I}_*$ denotes the set of observations available
+strictly before the prediction timestamp. Three Gaussian kernels
+are used to account for different notions of distance:
+
+$$
+k_j(x_*, x_i) =
+\exp\left(-\left(\frac{d_j(x_*, x_i)}{h_j}\right)^2\right),
+\quad j = 1, 2, 3,
+$$
+
+where $d_j$ is the corresponding distance measure and $h_j$ is
+its bandwidth.
+
+The three distances are defined as follows:
+
+- **Spatial distance ($d_1$):** The geographical distance between
+  the weather station and the prediction location, calculated using
+  `distHaversine()` from the `geosphere` package.
+- **Date distance ($d_2$):** The absolute difference in calendar
+  days between the observation date and the forecast date.
+- **Hour distance ($d_3$):** The circular distance between the
+  observation time and the prediction time, accounting for the
+  cyclical nature of the 24-hour day.
+
+The prediction at 24:00 is treated as midnight of the following
+day for chronological filtering, while the date kernel remains
+centred on the specified forecast date.
+
+## Bandwidth selection
+
+The bandwidths were selected manually, without cross-validation,
+as shown in @tbl-a2-bandwidths.
+
+| Kernel | Bandwidth |
+|:--------|----------:|
+| Spatial | `r a2_h_distance / 1000` km |
+| Date    | `r a2_h_date` days |
+| Hour    | `r a2_h_time` hours |
+
+: Selected bandwidths for the three Gaussian kernels.
+{#tbl-a2-bandwidths}
+
+```{r}
+#| label: fig-a2-kernels
+#| fig-cap: "Gaussian kernel values as functions of their respective distances."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 3.5
+#| fig-pos: 'H'
+
+a2_plot_kernels()
+```
+
+
+The spatial bandwidth was chosen under the assumption that
+geographically close weather stations are more likely to experience
+similar temperature conditions. The date bandwidth was chosen to
+favour recent measurements, since weather conditions change over
+time. The hour bandwidth accounts for the daily temperature cycle
+by assigning greater importance to measurements taken at similar
+times of day.
+
+As illustrated in @fig-a2-kernels, the selected bandwidths assign
+large kernel values to nearby observations and rapidly decreasing
+values as the respective distances increase. These choices are
+based on domain reasoning rather than empirical optimization.
+
+## Temperature forecasts
+
+Two approaches to combining the three Gaussian kernels were
+considered. The first uses their sum,
+
+$$
+k_{\mathrm{sum}}(x_*, x_i) =
+\sum_{j=1}^{3} k_j(x_*, x_i),
+$$
+
+while the second uses their product,
+
+$$
+k_{\mathrm{prod}}(x_*, x_i) =
+\prod_{j=1}^{3} k_j(x_*, x_i).
+$$
+
+Both combined kernels are used in the kernel regression estimator
+to obtain a temperature prediction for each target hour.
+
+```{r}
+#| label: fig-a2-forecast
+#| fig-cap: "Temperature forecasts obtained using the additive and multiplicative kernels."
+#| echo: false
+#| fig-width: 7
+#| fig-height: 4.5
+#| fig-pos: 'H'
+
+a2_plot_forecast()
+```
+
+Forecasts were made for latitude `r a2_lat`, longitude `r a2_lon`
+on `r a2_date`, every second hour from 04:00 to 24:00. They are
+shown in @fig-a2-forecast. The additive forecast ranges from
+`r sprintf("%.1f", min(a2_temp_sum))` °C to
+`r sprintf("%.1f", max(a2_temp_sum))` °C, and the multiplicative
+forecast from `r sprintf("%.1f", min(a2_temp_prod))` °C to
+`r sprintf("%.1f", max(a2_temp_prod))` °C.
+
+The additive kernel allows a low similarity in one dimension to
+be compensated for by a high similarity in another. Consequently,
+an observation may receive a substantial weight despite being
+geographically distant or having been recorded a long time ago,
+provided that it is similar in another dimension.
+
+In contrast, the multiplicative kernel requires observations to
+be similar across all three dimensions to receive substantial
+weight. A small kernel value in any one dimension reduces the
+combined weight. The multiplicative approach therefore produces
+a more localized estimator, although it may also be more sensitive
+to individual measurements when few observations are sufficiently
+similar to the prediction point.
