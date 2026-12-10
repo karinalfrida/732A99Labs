@@ -1,0 +1,96 @@
+---
+fontsize: 11pt
+lang: en
+format:
+  pdf:
+    documentclass: article
+    include-in-header: lab3_report_preamble.tex
+    pdf-engine: xelatex
+    keep-tex: false
+    toc: false
+    lot: false
+    lof: false
+    number-sections: true
+    number-depth: 3 # change to 2 if preferable
+    geometry:
+      - margin=2.5cm # symmetrical
+  docx: default
+  html:
+    toc: true
+execute:
+    echo: true          # (false in final version)
+    warning: true       # (false in final version)
+    message: true       # (false in final version)
+---
+
+\makereportfrontpage
+
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+```{r packages}
+#| include: false
+library(geosphere)
+library(kernlab)
+library(neuralnet)
+```
+
+\justifying
+
+# Assignment 1 - Theory
+<!-- {{< include sections/lab3_theory.qmd >}} -->
+
+\clearpage
+# Assignment 2 - Kernel methods
+{{< include sections/lab3_assignment2.qmd >}}
+
+\clearpage
+# Assignment 3 - Support vector machines
+<!-- {{< include sections/lab3_assignment3.qmd >}} -->
+
+\clearpage
+# Assignment 4 - Neural networks
+<!-- {{< include sections/lab3_assignment4.qmd >}} -->
+
+\clearpage
+
+# Statement of Contribution
+
+
+\clearpage
+
+# Reference
+
+Lindholm, A., Wahlström, N., Lindsten, F., & Schön, T. B. (2022). *Machine Learning: A First Course for Engineers and Scientists* (1st ed.). Cambridge University Press. https://doi.org/10.1017/9781108919371
+
+\clearpage
+
+<!-- Appendix -->
+\appendix
+# R code
+
+## Assignment 2
+
+```{r}
+#| file: R/lab3_assignment2.R
+#| echo: true
+#| eval: false
+```
+
+## Assignment 3
+
+```{r}
+##| file: R/lab3_assignment3.R
+##| echo: true
+##| eval: false
+```
+
+## Assignment 4
+
+```{r}
+##| file: R/lab3_assignment4.R
+##| echo: true
+##| eval: false
+```

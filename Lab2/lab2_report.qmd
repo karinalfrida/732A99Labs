@@ -1,0 +1,116 @@
+---
+fontsize: 11pt
+lang: en
+format:
+  pdf:
+    documentclass: article
+    include-in-header: lab2_report_preamble.tex
+    pdf-engine: xelatex
+    keep-tex: false
+    toc: false
+    lot: false
+    lof: false
+    number-sections: true
+    number-depth: 3 # change to 2 if preferable
+    geometry:
+      - margin=2.5cm # symmetrical
+  docx: default 
+  html:
+    toc: true
+execute:
+    echo: true          # (false in final version)
+    warning: true       # (false in final version)
+    message: true       # (false in final version)
+---
+
+\makereportfrontpage
+
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+```{r packages}
+#| include: false
+library(tidyverse)
+library(patchwork)
+library(caret)
+
+```
+
+\justifying
+
+# Assignment 1
+{{< include sections/lab2_assignment1.qmd >}}
+
+
+\clearpage
+# Assignment 2
+{{< include sections/lab2_assignment2.qmd >}}
+
+\clearpage
+# Assignment 3
+{{< include sections/lab2_assignment3.qmd >}}
+
+\clearpage
+# Theory
+{{< include sections/lab2_theory.qmd >}}
+
+\clearpage
+
+# Statement of Contribution
+
+In Assignment 1, Jonas Hautamäki Bengston was primarily responsible for
+both the code implementation and the written report. Kerstin Arbring
+was responsible for the code implementation and report for Assignment 2,
+while Jonas Danielsson was responsible for the corresponding work in
+Assignment 3.
+
+Following the initial completion of Assignments 1–3, the code and
+written reports were circulated among the group members for one round of
+refinement and one round of review of text. Assignment 4 (Theory) was
+drafted collaboratively by all three group members. The results and
+conclusions from all assignments were discussed collectively.
+
+\clearpage
+
+<!-- # References -->
+
+<!-- ::: {#refs} -->
+<!-- ::: -->
+
+<!-- Appendix -->
+\appendix
+# R code
+
+## Assignment 1
+
+```{r}
+#| file: R/lab2_assignment1.R
+#| echo: true
+#| eval: false
+```
+
+
+## Assignment 2
+
+```{r}
+#| file: R/a2_helpers.R
+#| echo: true
+#| eval: false
+```
+
+```{r}
+#| file: R/lab2_assignment2.R
+#| echo: true
+#| eval: false
+```
+
+## Assignment 3
+
+```{r}
+#| file: R/lab2_assignment3.R
+#| echo: true
+#| eval: false
+```
+
