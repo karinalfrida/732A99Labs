@@ -40,7 +40,7 @@ library(neuralnet)
 \justifying
 
 # Assignment 1 - Theory
-<!-- {{< include sections/lab3_theory.qmd >}} -->
+{{< include sections/lab3_theory.qmd >}}
 
 \clearpage
 # Assignment 2 - Kernel methods
