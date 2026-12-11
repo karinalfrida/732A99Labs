@@ -2,6 +2,18 @@
 
 ## What is the kernel trick?
 
+The kernel trick allows us to use nonlinear transformations of input variables without explicitly calculating the transformed features. If the transformed features only appear through inner products, we can replace these inner products with a kernel function that operates directly on the original inputs. This allows us to work with very large or even infinite-dimensional feature spaces without explicitly constructing them. The kernel trick is used in methods such as kernel ridge regression and support vector machines.
+
+The preliminary 2026 pdf version of the book (Lindholm et al. 2022) describes this on pages 217 and 221–223, equation (9.11), and its use in support vector classification on pages 237–238.
+
 ## What is the purpose of the hyperparameter $C$ in SVMs?
 
+In the SVM literature the same problem is usually written with $C = 1/(2\lambda)$ or $C = 1/(2n\lambda)$ as the regularisation hyperparameter, so $C$ plays the role of $1/\lambda$. Therefore, \(C\) controls the trade-off between fitting the training data and regularising the model. A large \(C\) penalises misclassified observations and observations within the margin more heavily, allowing the model to become more flexible. A small \(C\) allows more margin violations in favour of stronger regularisation and a wider margin.
+
+The preliminary 2026 pdf version of the book (Lindholm et al. 2022) describes this on pages 237–239, equation (9.34) and Example 9.5, and the purpose of regularisation in general on page 113.
+
 ## What do we mean by mini-batch and epoch in neural networks?
+
+A mini-batch is a small subset of the training data used to approximate the gradient of the cost function during a parameter update. Using mini-batches reduces the computational cost of each update compared to using the entire training dataset. An epoch is one complete pass through the training dataset. For example, with 1,000 training observations and a mini-batch size of 100, one epoch consists of 10 parameter updates.
+
+The preliminary 2026 pdf version of the book (Lindholm et al. 2022) describes this on page 129, in Section 5.5 and Algorithm 5.3.
