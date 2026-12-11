@@ -6,7 +6,7 @@
 
 # attaching the kernlab library & setting seed
 library(kernlab)
-set.seed(1234567890)
+set.seed(1234567890) # importantly before the sample() call, not moved
 
 # attaching the spam data set
 data(spam)
@@ -25,7 +25,7 @@ trva <- spam[1:3800, ]
 te <- spam[3801:4601, ] 
 
 # training 16 candidate SVMs (for hyperparameter C selection)
-by <- 0.3
+by <- 0.3 # step size
 err_va <- NULL
 for(i in seq(by,5,by)){
   # note that type ~. is the formula!
@@ -47,12 +47,13 @@ C_MCE_values_table <-
 C_MCE_min <- 
   C_MCE_values_table |> 
   slice_min(order_by=Validation_MCE)
-##### --------- #####
+##### end code added #####
 
 
 # optimal C
 C_opt <- C_MCE_min$C
 
+##### code added ------------------------------------------------------------------------------------#####
 # plot of validation for the respective C values
 plot(
   C_MCE_values_table$C, C_MCE_values_table$Validation_MCE,
@@ -61,8 +62,8 @@ plot(
   ylab = "Validation error",
   main = "SVM hyperparameter selection"
 )
-
 abline(v = C_opt, col = "red", lty = 2)
+##### end code added --------------------------------------------------------------------------------#####
 
 # (below which.min(err_va) gives the index for the smallest validation misclassification rate)
 # training 4 SVM filters, all using the optimal C
@@ -97,6 +98,12 @@ t <- table(mailtype,te[,58])
 err3 <- (t[1,2]+t[2,1])/sum(t)
 err3
 
+##### code added ------------------------------------------------------------------------------------#####
+which.min(err_va) * by
+c(err0 = err0, err1 = err1, err2 = err2, err3 = err3)
+
+##### end code added --------------------------------------------------------------------------------#####
+
  Questions
 
 # 1. Which filter do we return to the user ? filter0, filter1, filter2 or filter3? Why?
@@ -116,13 +123,13 @@ co<-coef(filter3)[[1]]
 # intercept for the decision function
 inte<- - b(filter3)
 
-
 k<-NULL
+for(i in 1:10){ # We produce predictions for just the first 10 points in the dataset.
   k2<-NULL
   for(j in 1:length(sv)){
-    k2<- # Your code here
+    k2<- c(k2, co[j] * exp(-0.05 * sum((spam[i, -58] - spam[sv[j], -58])^2))) # added
   }
-  k<-c(k, # Your code here)
+  k<- c(k, sum(k2) + inte) # added
 }
-k
+
 predict(filter3,spam[1:10,-58], type = "decision")
