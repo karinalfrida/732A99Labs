@@ -1,0 +1,30 @@
+---
+fontsize: 11pt
+lang: en
+format:
+  pdf:
+    documentclass: article
+    include-in-header: lab3_report_preamble.tex
+    pdf-engine: xelatex
+    keep-tex: false
+    toc: false
+    lot: false
+    lof: false
+    number-sections: true
+    number-depth: 3 # change to 2 if preferable
+    geometry:
+      - margin=2.5cm # symmetrical
+  docx: default
+  html:
+    toc: true
+execute:
+    echo: true          # (false in final version)
+    warning: true       # (false in final version)
+    message: true       # (false in final version)
+---
+This assignment uses SVM models to classify emails as spam or not spam. The data is the *spam* data set in the *kernlab* library, described in the package documentation https://search.r-project.org/CRAN/refmans/kernlab/html/spam.html: 4601 rows (email observations) of which 2788 are classified as "spam", and the remaining 1813 are classified as "nonspam". Each observation has 58 columns (variables), of which the first 54 show the frequency of the variable (representing a word, a number or a special character), then three columns related to the presence of capital letters, and the last column *type* holds the spam/nonspam classification for the email.
+
+The four SVM models used in this task all use a radial basis function (RBF) kernel (a Gaussian kernel). The function *kernlab::ksvm* was used with a fixed width (sigma = 0.05) and varying regularization term C = *"cost of constrains violation"*.
+
+
+
