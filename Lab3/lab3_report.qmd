@@ -18,9 +18,9 @@ format:
   html:
     toc: true
 execute:
-    echo: true          # (false in final version)
-    warning: true       # (false in final version)
-    message: true       # (false in final version)
+    echo: false          # (false in final version)
+    warning: false       # (false in final version)
+    message: false       # (false in final version)
 ---
 
 \makereportfrontpage
@@ -32,9 +32,11 @@ execute:
 
 ```{r packages}
 #| include: false
+library(tidyverse)
 library(geosphere)
 library(kernlab)
 library(neuralnet)
+
 ```
 
 \justifying
@@ -48,7 +50,7 @@ library(neuralnet)
 
 \clearpage
 # Assignment 3 - Support vector machines
-<!-- {{< include sections/lab3_assignment3.qmd >}} -->
+{{< include sections/lab3_assignment3.qmd >}}
 
 \clearpage
 # Assignment 4 - Neural networks
@@ -57,9 +59,9 @@ library(neuralnet)
 \clearpage
 
 # Statement of Contribution
+In Assignment 2, Jonas Danielsson was primarily responsible for both the code implementation and the written report. Kerstin Arbring was responsible for the code implementation and report for Assignment 3,
+while Jonas Hautamäki Bengston was responsible for the corresponding work in Assignment 4.
 
-
-\clearpage
 
 # Reference
 
@@ -79,13 +81,17 @@ Lindholm, A., Wahlström, N., Lindsten, F., & Schön, T. B. (2022). *Machine Lea
 #| eval: false
 ```
 
+\clearpage
+
 ## Assignment 3
 
 ```{r}
-##| file: R/lab3_assignment3.R
-##| echo: true
-##| eval: false
+#| file: R/lab3_assignment3.R
+#| echo: true
+#| eval: false
 ```
+
+\clearpage
 
 ## Assignment 4
 

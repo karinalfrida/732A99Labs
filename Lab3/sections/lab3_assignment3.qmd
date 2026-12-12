@@ -1,0 +1,85 @@
+
+```{r}
+#| echo: false
+source("R/lab3_assignment3.R")
+```
+This assignment uses a SVM model to classify emails as spam or not spam. The data is the *spam* dataset in the *kernlab* library (described in the [kernlab package documentation](https://search.r-project.org/CRAN/refmans/kernlab/html/spam.html>)):  
+
+4601 rows (email observations) of which 1813  are classified as "spam", and the remaining 2788 are classified as "nonspam". Each observation has 58 columns (variables), of which the first 54 show the frequency of the variable (representing a word, a number or a special character), then three columns related to the presence of capital letters, and the last column *type* holds the spam/nonspam classification for the email.
+
+The original dataset was split into training (n=3000), validation (n= 800), and test (n=801) subsets.
+
+The four SVM models used in this task all use a radial basis function (RBF) kernel (a Gaussian kernel). The function *kernlab::ksvm* was used with a fixed kernel parameter (sigma = 0.05). The regularization term, the hyperparameter C = *"misclassification penalty parameter"*, was selected as the value associated with the minimum validation misclassification rate among 16 candidate SVMs trained on the training subset.
+
+Using the optimal C_value `r a3_C_opt` and the Gaussian RBF kernel (with sigma = 0.05) four SVM models were trained:
+Filter 0 and filter 1 on the training dataset, filter 2 on the combined training and validation subset, and filter 3 on the entire dataset. Filter 0 was then evaluated on validation subset, and filter 1,2 and 3 on the test subset. From the resulting confusion matrices the misclassification rates are calculated:
+
+```{r}
+#| echo: false
+#| label: tbl-errors
+#| tbl-cap: "Misclassification rates for filters 0, 1, 2 and 3."
+
+a3_error_table |> 
+  knitr::kable(digits=4)
+```
+
+**1. Which filter do we return to the user ? filter0, filter1, filter2 or filter3? Why?**
+
+We return **filter 3** which is trained on the largest dataset - more information will generally result in a better generalization performace, and we also got a much lower error rate for filter 3 tha the other filters. Importantly, hyperparameter selection and performance estimation have already been performed, which means all available observations can be used for the final model fitting.
+
+**2. What is the estimate of the generalization error of the filter returned to the user? err0, err1, err2 or err3? Why?**
+
+We will use the misclassification rate for **filter 2**.  
+
+We will not use the error rate for filter 3 since it was evaluated on a dataset that was included in the dataset used for training, which means the evaluation was not independent (risk of an optimistic error rate).  
+
+The evaluation of filter 0 was also not independent, since the validation subset was used in hyperparameter tuning (the C value choice).  
+
+Filter 1 and 2 were both independently evaluated, but filter 2 was trained on the larger dataset (and uses the same hyperparameter as filter 3). We therefore concluded that the he most appropriate available approximation of the generalization error of filter 3, is the evaluation of filter 2.
+
+\clearpage
+
+**3. SVM predictions**
+
+The class prediction (with class coded as -1 or 1) is 
+
+$$
+\hat{y}(\mathbf{x}_*) =
+\operatorname{sign}(f(\mathbf{x}_*)).
+$$
+
+where $f(\mathbf{x}_*)$ is the decision function
+
+$$
+f(\mathbf{x}_*) =
+\sum_{i \in S} c_i K(\mathbf{x}_i,\mathbf{x}_*)
++ b_0
+$$
+
+and $c_i = \hat{\alpha}_i y_i$ are the estimated signed coefficients, $K(\mathbf{x}_i,\mathbf{x}_*)$ is the kernel function, and $b_0$ the intercept. The summation is done over all support vectors.
+
+The decision function with the Gaussian RBF kernel is then
+
+$$
+f(\mathbf{x}_*) =
+\sum_{i \in S} c_i
+\exp\left(-0.05\|\mathbf{x}_i-\mathbf{x}_*\|^2\right)
++ b_0
+$$
+The filter 3 model provided the intercept and the signed coefficients for all the support vectors  
+(n = `r length(a3_sv)`!). These values were used to implement a "manual" prediction, and this was compared with the results from using the ` predict()` function, both applied to the first 10 data points:
+
+```{r}
+#| echo: false
+#| label: tbl-comparisons
+#| tbl-cap: "Comparisons between manual and predict() email classifications"
+a3_comparisons_table |> 
+  mutate('Numerical difference' = formatC(NumDiff, format = "e", digits = 2))|>
+  select(-NumDiff) |> 
+  knitr::kable(digits=3, align = "ccccrrr") |>
+  kableExtra::column_spec(2:6,width = "1.5cm") |> 
+  kableExtra::column_spec(7,width = "2cm")
+
+```
+
+As @tbl-comparisons shows, for these first 10 observations all class predictions are identical and equal to the actual classes, and the numerical differences between the manual and ` predict()` decision values are very small.
