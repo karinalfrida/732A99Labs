@@ -1,5 +1,3 @@
-library(tidyverse)
-
 ########################################################################
 ##### using supplied code from Lisam:
 # Lab 3 block 1 of 732A99/TDDE01/732A68 Machine Learning
@@ -7,7 +5,8 @@ library(tidyverse)
 # Made for teaching purposes
 
 # attaching the kernlab library & setting seed
-library(kernlab)
+# (handled in main in final version)
+# library(kernlab)
 set.seed(1234567890) # importantly before the sample() call, not moved
 
 # attaching the spam data set
@@ -49,8 +48,6 @@ for(a3_i in seq(a3_by,5,a3_by)){
   a3_err_va <-c(a3_err_va,(a3_t16[1,2]+a3_t16[2,1])/sum(a3_t16))
 }
 
-##### code added ------------------------------------------------------------------------------------#####
-# plot of validation for the respective C values
 # tabulating C and misclassification Error (MCE) values
 a3_C_MCE_values_table <- 
   tibble(C = seq(a3_by, 5, a3_by), Validation_MCE = a3_err_va)
@@ -58,19 +55,17 @@ a3_C_MCE_values_table <-
 # extracting min MCE with its C
 a3_C_MCE_min <- 
   a3_C_MCE_values_table |> 
-  slice_min(order_by=Validation_MCE, with_ties = FALSE) # equivalent to which.min(err_va)*by
-
+  # equivalent to which.min(err_va)*by:
+  slice_min(order_by=Validation_MCE, with_ties = FALSE) 
 # optimal C
 a3_C_opt <- a3_C_MCE_min$C
 
-# plot(
-#   a3_C_MCE_values_table$C, a3_C_MCE_values_table$Validation_MCE,
-#   type = "b",
-#   xlab = "C",
-#   ylab = "Validation error",
+##### extra plot, not included in report #####
+# plot(a3_C_MCE_values_table$C, a3_C_MCE_values_table$Validation_MCE,
+#   type = "b", xlab = "C", ylab = "Validation error",
 #   main = "SVM hyperparameter selection")
 # abline(v = a3_C_opt, col = "red", lty = 2)
-##### end code added --------------------------------------------------------------------------------#####
+##### end plot #####
 
 # training 4 SVM filters, all using the optimal C
 
@@ -82,12 +77,13 @@ a3_filter0 <-
     data=a3_tr,
     kernel="rbfdot",
     kpar=list(sigma=0.05),
-    C= a3_C_opt, # code changed, previously C = which.min(err_va)*by,
+    C= a3_C_opt, # avoiding recalculating C = which.min(err_va)*by,
     scaled=FALSE)
 
 a3_mailtype0 <- predict(a3_filter0,a3_va[,-58])
 a3_t0 <- table(a3_mailtype0,a3_va[,58])
-a3_err0 <- (a3_t0[1,2]+a3_t0[2,1])/sum(a3_t0) # equavalent to err0 <- mean(mailtype != va$type)
+# equavalent to err0 <- mean(mailtype != va$type):
+a3_err0 <- (a3_t0[1,2]+a3_t0[2,1])/sum(a3_t0) 
 
 # training using the training subset, evaluation using the test subset
 a3_filter1 <- 
@@ -103,7 +99,8 @@ a3_mailtype1 <- predict(a3_filter1,a3_te[,-58])
 a3_t1 <- table(a3_mailtype1,a3_te[,58])
 a3_err1 <- (a3_t1[1,2]+a3_t1[2,1])/sum(a3_t1)
 
-# training using the combined training+validation subsets, evaluation using the test subset
+# training using the combined training+validation subsets, 
+# evaluation using the test subset
 a3_filter2 <- 
   ksvm(
     type~.,
@@ -131,8 +128,7 @@ a3_filter3 <-
 a3_mailtype3 <- predict(a3_filter3,a3_te[,-58])
 a3_t3 <- table(a3_mailtype3,a3_te[,58])
 a3_err3 <- (a3_t3[1,2]+a3_t3[2,1])/sum(a3_t3)
-
-##### code added ------------------------------------------------------------------------------------#####
+##### extra table, used in report ##### 
 
 a3_error_table <-  
   tibble(
@@ -140,21 +136,9 @@ a3_error_table <-
     "Error1" = a3_err1, 
     "Error2" = a3_err2, 
     "Error3" = a3_err3)
-
-##### end code added --------------------------------------------------------------------------------#####
-
-# Questions
-
-# 1. Which filter do we return to the user ? filter0, filter1, filter2 or filter3? Why?
-# filter3
-
-# 2. What is the estimate of the generalization error of the filter returned to the user? err0, err1, err2 or err3? Why?
-# err2
-
-# 3. Implementation of SVM predictions.
+##### end table #####
 
 ##### Predictions #####
-
 # indices of support vectors
 a3_sv<-alphaindex(a3_filter3)[[1]]
 
@@ -168,13 +152,13 @@ a3_k<-NULL
 for(a3_i in 1:10){ # We produce predictions for just the first 10 points in the dataset.
   a3_k2<-NULL
   for(a3_j in 1:length(a3_sv)){
-    a3_k2<- c(a3_k2, a3_co[a3_j] * exp(-0.05 * sum((a3_spam[a3_i, -58] - a3_spam[a3_sv[a3_j], -58])^2))) # code added
+    a3_k2<- c(a3_k2, a3_co[a3_j] * exp(-0.05 * 
+      sum((a3_spam[a3_i, -58] - a3_spam[a3_sv[a3_j], -58])^2))) # implementation
   }
-  a3_k<- c(a3_k, sum(a3_k2) + a3_inte) # code added
+  a3_k<- c(a3_k, sum(a3_k2) + a3_inte) # implementation
 }
 
-##### code added ------------------------------------------------------------------------------------#####
-
+##### result comparison table #####
 a3_k_kernlab <- as.numeric(
   predict(a3_filter3, a3_spam[1:10, -58], type = "decision"))
 
@@ -193,3 +177,4 @@ a3_comparisons_table <-
   'Manual value' = a3_k,
   'Kernlab value' = a3_k_kernlab,
   'NumDiff' = (`Manual value` - `Kernlab value`))
+##### end comparison table #####

@@ -1,29 +1,3 @@
----
-fontsize: 11pt
-lang: en
-format:
-  pdf:
-    documentclass: article
-    pdf-engine: xelatex
-    keep-tex: false
-    toc: false
-    lot: false
-    lof: false
-    number-sections: true
-    number-depth: 3 # change to 2 if preferable
-    geometry:
-      - margin=2.5cm # symmetrical
-    colorlinks: true
-    linkcolor: black
-    urlcolor: blue
-  docx: default
-  html:
-    toc: true
-execute:
-    echo: false          # (false in final version)
-    warning: false       # (false in final version)
-    message: false       # (false in final version)
----
 
 ```{r}
 #| echo: false
