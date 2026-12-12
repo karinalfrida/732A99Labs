@@ -1,0 +1,106 @@
+<!-- Assignment 4 -->
+
+```{r}
+#| include: false
+# Run the assignment 4 script in its own environment so that its variable
+# names (tr, te, nn, ...) cannot collide with the other assignments.
+a4 <- new.env()
+sys.source("R/lab3_assignment4.R", envir = a4)
+
+a4_n_pos <- sum(a4$W1[2, ] > 0)
+```
+
+## Learning the sine function
+
+A neural network with one hidden layer of 10 units and the logistic (sigmoid) activation function was trained on 25 points sampled uniformly in $[0, 10]$, with the remaining 475 points used as test data. The network has $10 \cdot (1 + 1) + (10 + 1) = 31$ weights, which were initialized uniformly at random in $[-1, 1]$.
+
+```{r}
+#| label: fig-a4-sigmoid
+#| fig-cap: "Training data (black), test data (blue) and predictions on the test data (red) for the network with sigmoid activation."
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-pos: 'H'
+plot(a4$tr, cex = 2)
+points(a4$te, col = "blue", cex = 1)
+points(a4$te[, 1], predict(a4$nn, a4$te), col = "red", cex = 1)
+```
+
+As shown in @fig-a4-sigmoid, the predictions follow the sine curve closely over almost the whole interval, even though only 25 training points were used. The only visible deviation is between roughly $x = 5$ and $x = 6.6$, where there are no training points, so nothing constrains the network there. The network therefore interpolates well within the range of the training data, but the accuracy depends on how densely the training points cover the interval.
+
+## Other activation functions
+
+The network was retrained with three other activation functions: linear $h_1(x) = x$, ReLU $h_2(x) = \max\{0, x\}$ and softplus $h_3(x) = \ln(1 + e^x)$. Since `neuralnet` differentiates the activation function symbolically, ReLU was implemented as $(x + \sqrt{x^2})/2$, which equals $\max\{0, x\}$.
+
+```{r}
+#| label: fig-a4-activations
+#| fig-cap: "Predictions on the test data (red) for the networks with linear, ReLU and softplus activation. Training data in black, test data in blue."
+#| fig-width: 9
+#| fig-height: 3.5
+#| fig-pos: 'H'
+par(mfrow = c(1, 3))
+for (m in list(list(a4$nn_linear, "Linear"),
+               list(a4$nn_relu, "ReLU"),
+               list(a4$nn_softplus, "Softplus"))) {
+  plot(a4$tr, cex = 2, main = m[[2]], ylim = c(-1.5, 1.5))
+  points(a4$te, col = "blue", cex = 1)
+  points(a4$te[, 1], predict(m[[1]], a4$te), col = "red", cex = 1)
+}
+par(mfrow = c(1, 1))
+```
+
+The results are shown in @fig-a4-activations. With the linear activation, the predictions form an almost horizontal line. A network with only linear activations is a composition of linear functions and is therefore itself linear in $x$, regardless of the number of hidden units, so it cannot represent the sine function.
+
+With ReLU, the predictions are piecewise linear. The network captures the first peak but fails on the rest of the interval. ReLU can in principle approximate the sine function, but here training has ended in a solution where only a few hidden units contribute. Units whose input stays negative output zero and stop learning.
+
+With softplus, the predictions follow the sine curve almost perfectly, similar to the sigmoid network. Softplus is a smooth version of ReLU that is non-linear and differentiable everywhere, which allows the network to form smooth curves. The conclusion is that a non-linear activation function is needed to learn a non-linear function, and that the smooth activation functions work best for this problem.
+
+## Predicting outside the training interval
+
+The network from the first part was used to predict $\sin(x)$ for 500 new points sampled uniformly in $[0, 50]$.
+
+```{r}
+#| label: fig-a4-extrapolation
+#| fig-cap: "True values (blue) and predictions (red) on $[0, 50]$ for the sigmoid network trained on $[0, 10]$. The dashed line marks the end of the training interval."
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-pos: 'H'
+plot(a4$newdata, col = "blue", cex = 1,
+     ylim = range(c(a4$newdata$Sin, a4$pred_new)))
+points(a4$newdata$Var, a4$pred_new, col = "red", cex = 1)
+abline(v = 10, lty = 2)
+```
+
+As shown in @fig-a4-extrapolation, the predictions are good within $[0, 10]$ but break down outside it. Instead of oscillating, the predictions decrease and level off at a constant value of about `r round(tail(a4$pred_new[order(a4$newdata$Var)], 1), 1)` at $x = 50$. The network has only seen data in $[0, 10]$ and has not learned that the sine function is periodic, so it can interpolate between the training points but not extrapolate beyond them.
+
+## Why the predictions converge
+
+Each hidden unit $j$ computes $h_j = \sigma(w_{j0} + w_{j1} x)$, where $\sigma(z) = 1 / (1 + e^{-z})$, and the output is the linear combination
+
+$$
+\hat{y} = v_0 + \sum_{j=1}^{10} v_j h_j.
+$$
+
+When $x$ grows, the argument $w_{j0} + w_{j1} x$ becomes very large or very negative depending on the sign of $w_{j1}$, and the sigmoid saturates: $h_j \to 1$ if $w_{j1} > 0$ and $h_j \to 0$ if $w_{j1} < 0$. All hidden units thus become constant, and the prediction converges to
+
+$$
+\hat{y} \to v_0 + \sum_{j:\, w_{j1} > 0} v_j.
+$$
+
+In the learned network, `r a4_n_pos` of the 10 hidden units have a positive input weight $w_{j1}$, and the expression above evaluates to `r round(a4$limit, 2)`. This agrees with the prediction at $x = 1000$, which is `r round(a4$pred_far[1, 1], 2)`. At $x = 50$ the predictions have not fully reached this limit, since hidden units with small weights $w_{j1}$ are not yet completely saturated.
+
+## Predicting x from sin(x)
+
+Finally, a network was trained on 500 points sampled uniformly in $[0, 10]$ to predict $x$ from $\sin(x)$, using all points as training data. To avoid convergence problems, training was stopped early with `threshold = 0.1`.
+
+```{r}
+#| label: fig-a4-inverse
+#| fig-cap: "True values (blue) and predictions (red) of $x$ as a function of $\\sin(x)$ for the training data."
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-pos: 'H'
+plot(a4$data5$Sin, a4$data5$Var, col = "blue", cex = 1,
+     xlab = "sin(x)", ylab = "x")
+points(a4$data5$Sin, a4$pred5, col = "red", cex = 1)
+```
+
+The results are poor even on the training data (@fig-a4-inverse). The reason is that the relationship is not a function: for each value of $\sin(x)$ there are two to four different values of $x$ in $[0, 10]$, visible as separate branches in the plot. A neural network represents a function and can only return one value per input. Since it is trained by minimizing the squared error, it learns approximately the average of the possible $x$ values for each $\sin(x)$, so the predictions end up between the branches and rarely match any actual point. The exception is near $\sin(x) = -1$, where the branches meet at $x \approx 4.7$ and the prediction is correct. The irregular shape of the predicted curve is partly due to the early stopping. Since the sine function is not invertible on $[0, 10]$, no network can learn this mapping, regardless of its size.
