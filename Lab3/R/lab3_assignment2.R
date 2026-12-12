@@ -1,13 +1,4 @@
 # Lab 3, Assignment 2: Kernel methods
-# Only geosphere (distHaversine) may be used to solve this assignment.
-#
-# Method: kernel regression (Lecture 3a, slide 9). The forecast at a point x*
-# is a weighted average of all usable measurements,
-#
-#   y_hat(x*) = sum_i k(x*, x_i) * y_i / sum_i k(x*, x_i),
-#
-# where y_i is air_temperature. Here k combines three Gaussian kernels, one
-# for each kind of distance: place, day and hour.
 
 set.seed(1234567890)
 library(geosphere)
