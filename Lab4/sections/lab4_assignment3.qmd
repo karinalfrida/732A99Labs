@@ -1,0 +1,6 @@
+<!-- Assignment 3: Discriminative and generative models -->
+
+```{r}
+#| include: false
+source("R/lab4_assignment3.R")
+```

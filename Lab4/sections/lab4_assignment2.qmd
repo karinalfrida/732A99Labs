@@ -1,0 +1,6 @@
+<!-- Assignment 2: Mixture models -->
+
+```{r}
+#| include: false
+source("R/lab4_assignment2.R")
+```

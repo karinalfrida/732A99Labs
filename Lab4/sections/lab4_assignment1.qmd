@@ -1,0 +1,6 @@
+<!-- Assignment 1: Ensemble methods -->
+
+```{r}
+#| include: false
+source("R/lab4_assignment1.R")
+```

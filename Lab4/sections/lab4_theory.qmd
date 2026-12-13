@@ -1,0 +1,7 @@
+<!-- Assignment 4: Theory. Each answer is at most five sentences and gives the page numbers in the course book (MLFC). -->
+
+## In an ensemble model, is it true that the larger the number $B$ of ensemble members the more flexible the ensemble model?
+
+## In AdaBoost, what is the loss function used to train the boosted classifier at each iteration?
+
+## How would you use cross-validation to select the number of components (or clusters) in unsupervised learning of GMMs?
