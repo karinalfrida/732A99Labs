@@ -34,7 +34,7 @@ for (i in 1:a2_n) {
 }
 rm(i, m, d)
 
-# Plot helper -------------------------------------------------------------------
+# Plot helpers ------------------------------------------------------------------
 # Plots each row of an (M x D) matrix of Bernoulli parameters as one line, for
 # any number of clusters. Used for the true mu and for the fitted ones.
 
@@ -46,8 +46,6 @@ a2_plot_mu <- function(mu, main = "") {
     points(mu[m, ], type = "o", col = cols[m])
   }
 }
-
-a2_plot_mu(a2_true_mu)
 
 # EM algorithm ------------------------------------------------------------------
 # x: (n x D) binary data matrix. M: number of clusters.
@@ -112,7 +110,7 @@ a2_em_bernoulli <- function(x, M,
 
 
     # Log likelihood computation
-    # TODO: fill llik[it]
+    llik[it] <- sum(log(p_x))
 
     if (verbose) {
       cat("iteration: ", it, "log likelihood: ", llik[it], "\n")
@@ -120,45 +118,70 @@ a2_em_bernoulli <- function(x, M,
     }
 
     # Stop if the log likelihood has not changed significantly
-    # TODO: break when the change is below min_change
+    if (it > 1 && abs(llik[it] - llik[it - 1]) < min_change) {
+      break
+    }
 
     # M-step: ML parameter estimation from the data and weights
-    # TODO: update pi and mu (Equations 10.16a,b in the lecture slides)
+
+    ## Update mixing coefficients (pi)
+    pi <- colSums(w) / n
+
+    ## Update conditional distributions (mu)
+    for (m in 1:M) {
+      mu[m, ] <- colSums(w[, m] * x) / sum(w[, m])
+    }
   }
 
   list(pi = pi, mu = mu, llik = llik[1:it], iterations = it)
 }
 
 # Fits for M = 2, 3, 4 ----------------------------------------------------------
-# TODO: decide whether to call set.seed() before each fit. Without it, the
-# initialization for one M depends on the fits run before it.
 
 a2_Ms <- c(2, 3, 4)
 a2_fits <- lapply(a2_Ms, function(M) a2_em_bernoulli(a2_x, M))
+
 names(a2_fits) <- paste0("M", a2_Ms)
 
 # Results for the report --------------------------------------------------------
 
-# One row per M. TODO: add any other columns you want to compare.
+# Summary df
 a2_summary <- data.frame(
   M = a2_Ms,
   iterations = sapply(a2_fits, function(f) f$iterations),
-  final_llik = sapply(a2_fits, function(f) tail(f$llik, 1))
+  final_llik = sapply(a2_fits, function(f) tail(f$llik, 1)),
+  mixing     = vapply(a2_fits, function(f) {
+    paste(sprintf("%.3f", f$pi), collapse = ", ")
+  }, character(1))
 )
 
+# plot of true mu
 a2_plot_true_mu <- function() {
   a2_plot_mu(a2_true_mu, main = "True mu")
 }
 
-# Fitted mu next to the log likelihood trace for one M.
-a2_plot_fit <- function(M) {
+# Plot log likelihood over iterations
+a2_plot_llik_it <- function(M) {
   fit <- a2_fits[[paste0("M", M)]]
-  par(mfrow = c(1, 2))
-  a2_plot_mu(fit$mu, main = paste("Fitted mu, M =", M))
-  plot(fit$llik, type = "o", xlab = "Iteration", ylab = "Log likelihood",
-       main = paste("Log likelihood, M =", M))
+  plot(fit$llik, type = "o", xlab = "Iteration", ylab = "Log-likelihood",
+       main = paste("M =", M))
   par(mfrow = c(1, 1))
 }
 
-# TODO: compare the fits with the true model (pi, mu, log likelihood) and
-# write the explanation of too few / too many clusters in the qmd.
+
+# plot of fitted mu next to the log likelihood trace for one M.
+a2_plot_fit <- function(M) {
+  fit <- a2_fits[[paste0("M", M)]]
+  par(mfrow = c(1, 2))
+  # Estimated mu vectors
+  a2_plot_mu(fit$mu, main = paste("Fitted mu, M =", M))
+  # Log lik over iterations
+  a2_plot_llik_it(M)
+}
+
+# Further analysis of middle components in M4-model
+a2_middle <- order(a2_fits$M4$mu[, 10])[2:3]
+a2_middle_pi <- a2_fits$M4$pi[a2_middle]
+a2_middle_mu <- a2_fits$M4$mu[a2_middle, , drop = FALSE]
+a2_combined_mu <- colSums(a2_middle_pi * a2_middle_mu) / sum(a2_middle_pi)
+a2_llik_gain <- diff(a2_summary$final_llik)

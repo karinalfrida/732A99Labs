@@ -1,12 +1,4 @@
 # E-step for one observation, step by step
-#
-# Study script for Lab 4, Assignment 2 (Bernoulli mixture model, EM).
-# Builds the E-step weights w_i = P(Y = m | x_i) for a single observation,
-# one probability at a time. Uses the true parameters, so there is no EM
-# iteration yet. 02_e_step_all_observations.R does the same for every
-# observation.
-#
-# Run lab4_assignment2.R first: Part 2 uses a2_x, a2_true_pi and a2_true_mu.
 
 
 # Part 1: Bernoulli probabilities with dbinom() ---------------------------------
