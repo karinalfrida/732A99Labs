@@ -4,3 +4,82 @@
 #| include: false
 source("R/lab4_assignment2.R")
 ```
+
+
+## Implementation of the EM algorithm
+
+A Bernoulli mixture model was fitted to the simulated data consisting of 1,000 observations with 10 binary features. The data were generated from three components with equal mixing coefficients, but the true parameters and group memberships were not used when fitting the models. The expectation-maximization (EM) algorithm was implemented using the provided R template and fitted to the same data for $M = 2, 3, 4$ components.
+
+In the E-step, the class-conditional probability of each observation was calculated using `dbinom()` and taking the product over the $D$ features. These probabilities were multiplied by the respective mixing coefficients and normalized to obtain the responsibilities
+
+$$
+w_{im} = \frac{\pi_m\operatorname{Bern}(\mathbf{x}_i\mid\boldsymbol{\mu}_m)}
+{\sum_{k=1}^{M}\pi_k\operatorname{Bern}(\mathbf{x}_i\mid\boldsymbol{\mu}_k)}.
+$$
+
+In the M-step, the mixing coefficients were updated by taking the mean responsibility for each component. The Bernoulli parameters were updated by taking weighted means of the observed features, where the responsibilities were used as weights:
+
+$$
+\hat{\pi}_m = \frac{1}{n}\sum_{i=1}^{n}w_{im},
+\qquad
+\hat{\mu}_{m,d} =
+\frac{\sum_{i=1}^{n}w_{im}x_{i,d}}{\sum_{i=1}^{n}w_{im}}.
+$$
+
+The observed-data log-likelihood, $\ell = \sum_{i=1}^{n}\log p(\mathbf{x}_i)$, was recorded at each iteration. The algorithm stopped when the absolute change in log-likelihood between consecutive iterations was below 0.1, or after a maximum of 100 iterations.
+
+## Results
+
+```{r}
+#| label: tbl-a2-summary
+#| tbl-cap: "Iterations, final training log-likelihood and estimated mixing coefficients for each mixture model."
+#| echo: false
+
+knitr::kable(a2_summary, row.names = FALSE,
+             col.names = c("M", "Iterations", "Log-likelihood", "Mixing coefficients"))
+```
+
+```{r}
+#| label: fig-a2-profiles
+#| fig-cap: "True and estimated Bernoulli probability profiles for the three mixture models. Colours identify components within each panel. Component labels do not necessarily correspond between models."
+#| echo: false
+#| fig-width: 7
+#| fig-height: 5.5
+#| fig-pos: 'H'
+
+a2_old_par <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
+a2_plot_true_mu()
+for (a2_M in a2_Ms) {
+  a2_plot_mu(a2_fits[[paste0("M", a2_M)]]$mu,
+             main = paste("Fitted mu, M =", a2_M))
+}
+par(a2_old_par)
+```
+
+```{r}
+#| label: fig-a2-llik
+#| fig-cap: "Training log-likelihood over the EM iterations for each number of components."
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.8
+#| fig-pos: 'H'
+
+a2_old_par <- par(mfrow = c(1, 3), mar = c(4, 4.5, 2, 0.5),
+                  mgp = c(2.7, 0.7, 0), cex.axis = 0.85)
+for (a2_M in a2_Ms) {
+  plot(a2_fits[[paste0("M", a2_M)]]$llik, type = "o", pch = 16,
+       cex = 0.5, xlab = "Iteration", ylab = "Log-likelihood",
+       main = paste("M =", a2_M))
+}
+par(a2_old_par)
+```
+
+## Comparison of the models
+
+**$M = 2$.** With only two components, the model captures the general shape of the first two true probability profiles, but the estimated probabilities are generally closer to 0.5. The third, neutral component is effectively lost, and its observations appear to be absorbed into the other two components. This dilutes their more distinctive probability profiles and illustrates underfitting.
+
+**$M = 3$.** With the correct number of components, the model recovers the general shape of all three true probability profiles. The neutral component is harder to distinguish from the other two since its observations can, by chance, have similar answer patterns to either of them. The estimates therefore do not need to coincide exactly with the true parameters, even when the number of components is correctly specified.
+
+**$M = 4$.** Two of the fitted components still closely resemble the first two true components, while the other two show less extreme probability profiles that often deviate from 0.5 in opposite directions. Together, these two intermediate components have a mixing coefficient of approximately `r sprintf("%.1f", 100 * sum(a2_middle_pi))`%, and their mixing-weighted marginal probabilities range from `r sprintf("%.3f", min(a2_combined_mu))` to `r sprintf("%.3f", max(a2_combined_mu))`. This suggests that the neutral component is being represented by two components, although their combined proportion differs from the true value of one third. This additional flexibility may capture random patterns in the training data rather than genuine differences between populations.
+
+As shown in @tbl-a2-summary, increasing $M$ from 2 to 3 improves the training log-likelihood by `r sprintf("%.3f", a2_llik_gain[1])`, whereas increasing it from 3 to 4 improves it by `r sprintf("%.3f", a2_llik_gain[2])`. The smaller improvement from the fourth component suggests diminishing returns. Another indication of potential overfitting is that the four-component model shows larger differences in the first feature, even though its true probability is 0.5 in every component and it contains no information about group membership. The three-component model thus appears to provide a more meaningful representation of the underlying populations. However, the training results alone do not establish that the four-component model performs worse on new data.
