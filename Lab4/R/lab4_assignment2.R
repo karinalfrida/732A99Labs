@@ -1,10 +1,7 @@
 # Lab 4 (Block 2), Assignment 2: Mixture models
 #
 # EM algorithm for a Bernoulli mixture model, fitted with M = 2, 3 and 4
-# clusters. Built on the template in LabBlock2_2026.pdf. The EM loop is wrapped
-# in a function so it can be run once per M, and so the template's names
-# (pi, mu, w, ...) stay local instead of clashing with Assignment 3, which
-# uses the same names.
+# clusters.
 
 set.seed(1234567890)
 
@@ -49,10 +46,7 @@ a2_plot_mu <- function(mu, main = "") {
 
 # EM algorithm ------------------------------------------------------------------
 # x: (n x D) binary data matrix. M: number of clusters.
-# verbose = TRUE plots mu and prints the log likelihood at every iteration,
-# like the template does. Keep it FALSE when the report is rendered.
-# Returns the final parameters, the log likelihood per iteration and the
-# number of iterations run.
+# verbose = TRUE plots mu and prints the log likelihood at every iteration.
 
 a2_em_bernoulli <- function(x, M,
                             max_it = a2_max_it,
