@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -40,7 +75,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="lab4_assignment3_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="lab4_assignment3_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="lab4_assignment3_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="lab4_assignment3_files/libs/bootstrap/bootstrap-821717ca0fb3d8b4b78f40f1ce2bf524.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="lab4_assignment3_files/libs/bootstrap/bootstrap-7a1ba01e1618e08d8f307002997fc2d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="lab4_assignment3_files/libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="lab4_assignment3_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -74,27 +111,10 @@ window.Quarto = {
 
 </head>
 
-<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#lab-4-block-2-assignment-3-discriminative-and-generative-models" id="toc-lab-4-block-2-assignment-3-discriminative-and-generative-models" class="nav-link active" data-scroll-target="#lab-4-block-2-assignment-3-discriminative-and-generative-models">Lab 4 (Block 2), Assignment 3: Discriminative and generative models</a>
-  <ul class="collapse">
-  <li><a href="#learning-a-generative-model" id="toc-learning-a-generative-model" class="nav-link" data-scroll-target="#learning-a-generative-model">Learning a generative model</a>
-  <ul class="collapse">
-  <li><a href="#estimating-class-prior-probabilities" id="toc-estimating-class-prior-probabilities" class="nav-link" data-scroll-target="#estimating-class-prior-probabilities">Estimating class prior probabilities</a></li>
-  <li><a href="#estimating-class-conditional-mean-vectors" id="toc-estimating-class-conditional-mean-vectors" class="nav-link" data-scroll-target="#estimating-class-conditional-mean-vectors">Estimating class conditional mean vectors</a></li>
-  <li><a href="#estimating-the-class-conditional-covariance-matrices" id="toc-estimating-the-class-conditional-covariance-matrices" class="nav-link" data-scroll-target="#estimating-the-class-conditional-covariance-matrices">Estimating the class conditional covariance matrices</a></li>
-  </ul></li>
-  <li><a href="#assignment-3" id="toc-assignment-3" class="nav-link" data-scroll-target="#assignment-3">Assignment 3</a></li>
-  </ul></li>
-  </ul>
-<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="lab4_assignment3.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="lab4_assignment3.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
-</div>
+
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
@@ -102,7 +122,7 @@ window.Quarto = {
 
 <section id="lab-4-block-2-assignment-3-discriminative-and-generative-models" class="level1">
 <h1>Lab 4 (Block 2), Assignment 3: Discriminative and generative models</h1>
-<p>This assignment a Gaussian mixture model with three models with equal priors but different mean vectors and different covariance matrices. Training data points (n=3x100) and test data points (n=3x1000) were generated by the model.</p>
+<p>This assignment considers a Gaussian mixture model with three components with equal priors but different mean vectors and different covariance matrices. Training data points (N=3x100) and test data points (M=3x1000) were generated by the model.</p>
 <p><span class="math display">\[
 \mathcal{T}=\{(\mathbf{x}_i,y_i)\}_{i=1}^{N}
 \]</span> <span class="math display">\[
@@ -110,6 +130,17 @@ window.Quarto = {
 \]</span> <span class="math display">\[
 y_i\in\{1,2,3\}
 \]</span></p>
+<p>A visual overview of the dataset is shown in <a href="#fig-data-overview" class="quarto-xref">Figure&nbsp;1</a>. There is a partial class overlap, and it looks like Class 2 (in red) has the most overlap of the three classes.</p>
+<div id="fig-data-overview" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-data-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/a3_fig1.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-data-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Data overview. The different colors represent the three classes.
+</figcaption>
+</figure>
+</div>
 <section id="learning-a-generative-model" class="level2">
 <h2 class="anchored" data-anchor-id="learning-a-generative-model">Learning a generative model</h2>
 <p>The training data was used to learn a generative model (of course we know the true parameters, but here we estimate them as we would for data with unknown parameters.)</p>
@@ -118,7 +149,7 @@ y_i\in\{1,2,3\}
 p(\mathbf{x},y)=p(\mathbf{x}\mid y)p(y).
 \]</span> where we assume a categorical distribution for <span class="math inline">\(y\)</span>, with class probabilities <span class="math inline">\(\pi_k\)</span> : <span class="math display">\[
 p(y=k)=\pi_k
-\]</span> and the input vector follows a multivariate Gaussian distribution, conditional on the clas label:</p>
+\]</span> and the input vector follows a multivariate Gaussian distribution, conditional on the class label:</p>
 <p><span class="math display">\[
 p(\mathbf{x}\mid y=k)=
 \mathcal{N}(\mathbf{x}\mid\boldsymbol{\mu}_k,\boldsymbol{\Sigma}_k).
@@ -129,21 +160,24 @@ p(\mathbf{x},y=k)=
 \pi_k\mathcal{N}(\mathbf{x}\mid
 \boldsymbol{\mu}_k,\boldsymbol{\Sigma}_k)
 }
-\]</span> The marginal distribution of the input is a weighted misture (sum) of Gaussian (class) distributions: <span class="math display">\[
+\]</span> The marginal distribution of the input is a weighted mixture (sum) of Gaussian (class) distributions: <span class="math display">\[
 p(\mathbf{x})=
 \sum_{k=1}^{K}
 \pi_k\mathcal{N}(\mathbf{x}\mid
 \boldsymbol{\mu}_k,\boldsymbol{\Sigma}_k).
-\]</span> When learning the generative model, we estimate - for each class - the prior probability <span class="math inline">\(\hat{\pi}\)</span> , the conditional mean , and the conditional covariance matrix, using maximum likelihood.</p>
+\]</span> When learning the generative model, we estimate, for each class <span class="math inline">\(k\)</span>, the prior probability <span class="math inline">\(\hat{\pi}_k\)</span>, the class-conditional mean vector <span class="math inline">\(\hat{\boldsymbol{\mu}}_k\)</span>, and the class-conditional covariance matrix <span class="math inline">\(\hat{\boldsymbol{\Sigma}}_k\)</span>, using maximum likelihood.</p>
 <section id="estimating-class-prior-probabilities" class="level3">
 <h3 class="anchored" data-anchor-id="estimating-class-prior-probabilities">Estimating class prior probabilities</h3>
-<p><span class="math display">\[
+<p>The estimate of class prior probabilities is the observed relative frequency of the class in the training data set <span class="math display">\[
 \hat{\pi}_k=\frac{N_k}{N},
-\]</span> where N is the total number of training data points (i.e., the estimate is the observed relative frequency of the class in the training data set).</p>
+\]</span> where N is the total number of training data points and <span class="math inline">\({N_k}\)</span> is the number of class k items.</p>
+<p><span class="math display">\[
+N_k=\sum_{i=1}^{N}\mathbb{I}(y_i=k).
+\]</span> </p>
 </section>
 <section id="estimating-class-conditional-mean-vectors" class="level3">
 <h3 class="anchored" data-anchor-id="estimating-class-conditional-mean-vectors">Estimating class conditional mean vectors</h3>
-<p>Summing observations belonging to each class <span class="math display">\[
+<p>Averaging the input vectors belonging to each class gives the maximum likelihood estimator of the class-conditional mean vector: <span class="math display">\[
 \hat{\boldsymbol{\mu}}_k=
 \frac{1}{N_k}
 \sum_{i=1}^{N}
@@ -165,14 +199,14 @@ p(\mathbf{x})=
 </section>
 <section id="estimating-the-class-conditional-covariance-matrices" class="level3">
 <h3 class="anchored" data-anchor-id="estimating-the-class-conditional-covariance-matrices">Estimating the class conditional covariance matrices</h3>
-<p>The class covariance matrix i 2-dimensional</p>
+<p>The class covariance matrix is 2x2-dimensional, since the input vectors are 2-dimensional.</p>
 <p><span class="math display">\[
 \boldsymbol{\Sigma}_k=
 \begin{pmatrix}
 \sigma_{k,1}^2 &amp; \sigma_{k,12}\\
 \sigma_{k,21} &amp; \sigma_{k,2}^2
-\end{pmatrix}.
-\]</span> where the diagonal holds the variance for <code>x1</code>and <code>x2</code>, and the off-diagonal elements are their (symmetric) covariance.</p>
+\end{pmatrix}
+\]</span> where the diagonal holds the variance for <code>x1</code> and <code>x2</code>, and the off-diagonal elements are their (symmetric) covariance.</p>
 <p>The maximum likelihood estimator:</p>
 <p><span class="math display">\[
 \hat{\boldsymbol{\Sigma}}_k=
@@ -182,16 +216,637 @@ p(\mathbf{x})=
 (\mathbf{x}_i-\hat{\boldsymbol{\mu}}_k)
 (\mathbf{x}_i-\hat{\boldsymbol{\mu}}_k)^\top
 \]</span> Each observation in the class contributes with a 2x2 matrix.</p>
+<p>Let <span class="math inline">\(\mathbf{Z}_k\)</span> denote the <span class="math inline">\(N_k\times D\)</span> centered data matrix, where <span class="math inline">\(i_1,\ldots,i_{N_k}\)</span> are the indices of the training observations belonging to class <span class="math inline">\(k\)</span></p>
+<p><span class="math display">\[
+\mathbf{Z}_k=
+\begin{pmatrix}
+(\mathbf{x}_{i_1}-\hat{\boldsymbol{\mu}}_k)^\top\\
+(\mathbf{x}_{i_2}-\hat{\boldsymbol{\mu}}_k)^\top\\
+\vdots\\
+(\mathbf{x}_{i_{N_k}}-\hat{\boldsymbol{\mu}}_k)^\top
+\end{pmatrix},
+\]</span></p>
+<p>the estimator can be expressed as</p>
 <p><span class="math display">\[
 \hat{\boldsymbol{\Sigma}}_k=
 \frac{1}{N_k}\mathbf{Z}_k^\top\mathbf{Z}_k
-\]</span></p>
-<hr>
+\]</span> </p>
 </section>
+</section>
+<section id="deriving-a-discriminative-model" class="level2">
+<h2 class="anchored" data-anchor-id="deriving-a-discriminative-model">Deriving a discriminative model</h2>
+<p>The learned generative model describes the joint distribution of the input vector and the class label:</p>
+<p><span class="math display">\[
+\hat{p}(\mathbf{x}, y = k) = \hat{\pi}_k \mathcal{N}(\mathbf{x} \mid \hat{\boldsymbol{\mu}}_k, \hat{\boldsymbol{\Sigma}}_k).
+\]</span></p>
+<p>For classification, i.e., the discriminative model, we need</p>
+<p><span class="math display">\[
+\hat{p}(y = k\mid\mathbf{x})
+\]</span> We derive this using Bayes’ theorem:</p>
+<p><span class="math display">\[
+p(y=k\mid\mathbf{x})=
+\frac{p(\mathbf{x}\mid y=k)p(y=k)}
+{p(\mathbf{x})}.
+\]</span> With the expression for the estimated GMM this gives the discriminative model:</p>
+<p><span class="math display">\[
+\hat{p}(y=k\mid\mathbf{x})=
+\frac{
+\hat{\pi}_k
+\mathcal{N}(\mathbf{x}\mid
+\hat{\boldsymbol{\mu}}_k,
+\hat{\boldsymbol{\Sigma}}_k)
+}{
+\displaystyle\sum_{j=1}^{K}
+\hat{\pi}_j
+\mathcal{N}(\mathbf{x}\mid
+\hat{\boldsymbol{\mu}}_j,
+\hat{\boldsymbol{\Sigma}}_j)
+}.
+\]</span> The numerator is the joint density, and the denominator is the marginal density used for normalization, ensuring that the posterior class probabilities sum to one for each observation.</p>
+<p>To apply this we first use <code>dmvnorm()</code> which computes the density of the multivariate normal distribution where we provide its mean vector and covariance matrix. We use this to calculate the joint densities for all classess for each observation (i.e., the numerator). We then use the marginal density for normalization, obtaining the posterior probabilities for each observation and class.</p>
+<section id="generative-model-error-rate-on-test-data" class="level3">
+<h3 class="anchored" data-anchor-id="generative-model-error-rate-on-test-data">Generative model error rate on test data</h3>
+<p>We then predict the class for the test data observations by assigning each of them to the class with the highest posterior probability for that observation:</p>
+<p><span class="math display">\[
+\hat{y}_i=
+\underset{k\in\{1,\ldots,K\}}{\arg\max}
+\;\hat{p}(y=k\mid\mathbf{x}_i).
+\]</span></p>
+<p>The misclassification (error) rate (MCE)</p>
+<p><span class="math display">\[
+\mathrm{MCE}_{\mathrm{test}}=
+\frac{1}{M}\sum_{i=1}^{M}
+\mathbb{I}(y_i\neq\hat{y}_i).
+\]</span> was 0.091 for the test dataset with the confusion matrix shown in <a href="#tbl-confusion-test" class="quarto-xref">Table&nbsp;1</a> and the class-specific MCEs in <a href="#tbl-class-specific-mce" class="quarto-xref">Table&nbsp;2</a>.</p>
+<div class="cell">
+<div id="tbl-confusion-test" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-confusion-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Confusion matrix for test data
+</figcaption>
+<div aria-describedby="tbl-confusion-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Actual
+</div></th>
+<th colspan="3" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Predicted
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">1</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">2</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: center;">914</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">34</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">876</td>
+<td style="text-align: center;">92</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">937</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>a3_MCE_class_table <span class="sc">|&gt;</span> </span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-class-specific-mce" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-class-specific-mce-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Class-specific error rates
+</figcaption>
+<div aria-describedby="tbl-class-specific-mce-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">class_1</th>
+<th style="text-align: right;">class_2</th>
+<th style="text-align: right;">class_3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.086</td>
+<td style="text-align: right;">0.124</td>
+<td style="text-align: right;">0.063</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Class 2 being the class most affected by misclassifications is consistent with what we saw in <a href="#fig-data-overview" class="quarto-xref">Figure&nbsp;1</a>, with Class 2 having the most overlap.</p>
+</section>
+</section>
+<section id="bagging" class="level2">
+<h2 class="anchored" data-anchor-id="bagging">Bagging</h2>
+<p>Bagging (<strong>B</strong>ootstrap <strong>Agg</strong>regation) implies we construct <span class="math inline">\(\mathcal{B}\)</span> number of bootstrap datasets containing <span class="math inline">\(N = 300\)</span> observations sampled with replacement from the original training data set <span class="math inline">\(\mathcal{T}\)</span></p>
+<p><span class="math display">\[
+\mathcal{T}^{(1)}, \mathcal{T}^{(2)}, \ldots, \mathcal{T}^{(B)}
+\]</span> For each bootstrap dataset we estimate class prior probabilities, class-conditional mean vectors, and class-conditional covariance matrices. We then derive the discriminative model as explained above (using Bayes’ theorem), and with that we predict class labels for all test observations. Finally we aggregate the predictions using majority voting.</p>
+<section id="bootstrapping-procedure" class="level3">
+<h3 class="anchored" data-anchor-id="bootstrapping-procedure">Bootstrapping procedure</h3>
+<p>We draw <span class="math inline">\(\mathcal{N}\)</span> indices with replacement</p>
+<p><span class="math display">\[
+i_1^{(b)},\ldots,i_N^{(b)}
+\overset{\mathrm{iid}}{\sim}
+\operatorname{Uniform}\{1,\ldots,N\}.
+\]</span></p>
+<p>and the corresponding bootstrap training dataset is then</p>
+<p><span class="math display">\[
+\mathcal{T}^{(b)}=
+\left\{
+(\mathbf{x}_{i_j^{(b)}},y_{i_j^{(b)}})
+\right\}_{j=1}^{N},
+\qquad b=1,\ldots,B.
+\]</span></p>
+<p>where <code>i</code> denotes observation, and <code>b</code> denotes bootstrap set number.</p>
+<p>The results are summarized in <a href="#tbl-boot-summary" class="quarto-xref">Table&nbsp;3</a>. All 10 individual bootstrap classifiers performed slightly worse than the original classifier.&nbsp;</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>a3_boot_summary <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"Class"</span>), as.numeric)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">format =</span> <span class="st">"latex"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">4</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">booktabs =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-boot-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-boot-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Individual bootstrap results
+</figcaption>
+<div aria-describedby="tbl-boot-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="majority-voting" class="level3">
+<h3 class="anchored" data-anchor-id="majority-voting">Majority voting</h3>
+<p>For each observation the bagged prediction is</p>
+<p><span class="math display">\[
+\hat{y}_i^{\mathrm{bag}}
+=
+\underset{k\in\{1,\ldots,K\}}{\arg\max}
+\sum_{b=1}^{B}
+\mathbb{I}\left(\hat{y}_i^{(b)}=k\right).
+\]</span></p>
+</section>
+</section>
+<section id="summary-of-results" class="level2">
+<h2 class="anchored" data-anchor-id="summary-of-results">Summary of results</h2>
+<p>The result from the original classifier, the mean of the individual bootstrap classifiers, and the bagged classifier is shown in <a href="#tbl-classifiers-summary" class="quarto-xref">Table&nbsp;4</a>. The bagging has not improved classification performance compared to the original classifier.</p>
+<p>There are some possible explanations for this, for example:</p>
+<ol type="1">
+<li><p>Bagging is a variance reduction technique that is particularly effective for unstable learning methods, such as deep decision trees. The maximum likelihood estimates here are likely to be relatively stable, leaving less variance for bagging to reduce.</p></li>
+<li><p>Since the bootstrap classifiers were all learned from resampled versions of the same dataset and also share the same model structure, it is likely their predictions are highly correlated. With highly correlated predictions, majority voting has limited power to correct misclassification errors.</p></li>
+<li><p>The overlap between the class-conditional distributions introduces an irreducible classification error that cannot be eliminated through bagging.</p></li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>a3_MCE_comparison <span class="sc">|&gt;</span> </span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits=</span><span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-classifiers-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-classifiers-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Summary of classifier results
+</figcaption>
+<div aria-describedby="tbl-classifiers-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">MCE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original classifier</td>
+<td style="text-align: right;">0.0910</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean individual bootstrap classifier</td>
+<td style="text-align: right;">0.0953</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bagged classifier</td>
+<td style="text-align: right;">0.0943</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section>
 <section id="assignment-3" class="level2">
 <h2 class="anchored" data-anchor-id="assignment-3">Assignment 3</h2>
-<p>#| file: R/lab4_assignment3.R #| echo: true #| eval: false</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mvtnorm)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>a3_N<span class="ot">=</span><span class="dv">300</span> <span class="co"># number of training points</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>a3_M<span class="ot">=</span><span class="dv">3000</span> <span class="co"># number of test points</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>a3_D<span class="ot">=</span><span class="dv">2</span> <span class="co"># number of dimensions (number of input variables)</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># training data (rows for observations, columns for x1 x2 and y)</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>a3_tr <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow=</span>a3_N, <span class="at">ncol=</span>a3_D<span class="sc">+</span><span class="dv">1</span>) <span class="co"># training data</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># test data (rows for observations, columns for x1 x2 and y):</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>a3_te <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow=</span>a3_M, <span class="at">ncol=</span>a3_D<span class="sc">+</span><span class="dv">1</span>) </span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>a3_B <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="co"># number of bootstrap samples</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># class predictions for the test data from</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># the individual predictors</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co"># producing the training data:</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>a3_pte <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow=</span>a3_M,<span class="at">ncol=</span>a3_B) </span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>a3_mu1<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>a3_Sigma1 <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">5</span>),a3_D,a3_D)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co"># observations from Gaussian component 1:</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>a3_dat1<span class="ot">&lt;-</span><span class="fu">rmvnorm</span>(<span class="at">n =</span> <span class="dv">1100</span>, a3_mu1, a3_Sigma1) </span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>a3_mu2<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">6</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>a3_Sigma2 <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">5</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="dv">5</span>),a3_D,a3_D)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co"># observations from Gaussian component 2:</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>a3_dat2<span class="ot">&lt;-</span><span class="fu">rmvnorm</span>(<span class="at">n =</span> <span class="dv">1100</span>, a3_mu2, a3_Sigma2)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>a3_mu3<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">7</span>,<span class="dv">2</span>)</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>a3_Sigma3 <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">3</span>),a3_D,a3_D)</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co"># observations from Gaussian component 3:</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>a3_dat3<span class="ot">&lt;-</span><span class="fu">rmvnorm</span>(<span class="at">n =</span> <span class="dv">1100</span>, a3_mu3, a3_Sigma3)</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(a3_dat1,<span class="at">xlim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>,<span class="dv">15</span>),<span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>,<span class="dv">15</span>))</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(a3_dat2,<span class="at">col=</span><span class="st">"red"</span>)</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(a3_dat3,<span class="at">col=</span><span class="st">"blue"</span>)</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="co"># plot (and save the plot as pdf)</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot (and save the plot as PNG)</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="fu">png</span>(<span class="st">"figures/a3_fig1.png"</span>,</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="dv">6</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">units =</span> <span class="st">"in"</span>, <span class="at">res =</span> <span class="dv">300</span>,</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">bg =</span> <span class="st">"white"</span>)</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(a3_dat1, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">15</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">15</span>),</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"x1"</span>, <span class="at">ylab =</span> <span class="st">"x2"</span>,</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="st">"black"</span>, <span class="at">alpha.f =</span> <span class="fl">0.54</span>))</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(a3_dat2, <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="st">"red"</span>, <span class="at">alpha.f =</span> <span class="fl">0.4</span>))</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(a3_dat3, <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="st">"blue"</span>, <span class="at">alpha.f =</span> <span class="fl">0.4</span>))</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="co"># construct (class) labeled training and test datasets </span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="co"># from the observations generated from the three Gaussian distributions</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>a3_tr[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>,]<span class="ot">&lt;-</span><span class="fu">c</span>(a3_dat1[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>,],<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">100</span>))</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>a3_tr[<span class="dv">101</span><span class="sc">:</span><span class="dv">200</span>,]<span class="ot">&lt;-</span><span class="fu">c</span>(a3_dat2[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>,],<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">100</span>))</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>a3_tr[<span class="dv">201</span><span class="sc">:</span><span class="dv">300</span>,]<span class="ot">&lt;-</span><span class="fu">c</span>(a3_dat3[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>,],<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">100</span>))</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>a3_te[<span class="dv">1</span><span class="sc">:</span><span class="dv">1000</span>,]<span class="ot">&lt;-</span><span class="fu">c</span>(a3_dat1[<span class="dv">101</span><span class="sc">:</span><span class="dv">1100</span>,],<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">1000</span>))</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>a3_te[<span class="dv">1001</span><span class="sc">:</span><span class="dv">2000</span>,]<span class="ot">&lt;-</span><span class="fu">c</span>(a3_dat2[<span class="dv">101</span><span class="sc">:</span><span class="dv">1100</span>,],<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">1000</span>))</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>a3_te[<span class="dv">2001</span><span class="sc">:</span><span class="dv">3000</span>,]<span class="ot">&lt;-</span><span class="fu">c</span>(a3_dat3[<span class="dv">101</span><span class="sc">:</span><span class="dv">1100</span>,],<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">1000</span>))</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="co"># setup for training of a generative model</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>a3_K<span class="ot">=</span><span class="dv">3</span> <span class="co"># number of classes</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>a3_pi <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="at">length=</span>a3_K) <span class="co"># mixing coefficients</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>a3_mu <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow=</span>a3_K, <span class="at">ncol=</span>a3_D) <span class="co"># class conditional means</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>a3_Sigma <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="at">dim=</span><span class="fu">c</span>(a3_D,a3_D,a3_K)) <span class="co"># class conditional covariances</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>a3_p <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow=</span>a3_M, <span class="at">ncol=</span>a3_K) <span class="co"># posterior class probabilities</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>a3_joint <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow =</span> a3_M, <span class="at">ncol =</span> a3_K) <span class="co"># joint probabilities</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="co"># naming classes and input variables for clarity</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="co"># class_1, class_2,class_3</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>a3_class_names <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"class_"</span>, <span class="dv">1</span><span class="sc">:</span>a3_K) </span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="co"># x1, x2, y</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>a3_data_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>, <span class="st">"y"</span>)</span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="co"># x1, x2</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>a3_input_names <span class="ot">&lt;-</span> a3_data_names[<span class="dv">1</span><span class="sc">:</span>a3_D] </span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="co"># naming the columns for clarity</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(a3_tr) <span class="ot">&lt;-</span> a3_data_names </span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(a3_te) <span class="ot">&lt;-</span> a3_data_names </span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="co"># estimated model parameters</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(a3_pi) <span class="ot">&lt;-</span> a3_class_names</span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(a3_joint) <span class="ot">&lt;-</span> a3_class_names</span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(a3_mu) <span class="ot">&lt;-</span> </span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(a3_class_names, a3_input_names)</span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(a3_Sigma) <span class="ot">&lt;-</span> </span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(a3_input_names, a3_input_names, a3_class_names)</span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="co"># prediction matrices</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(a3_p) <span class="ot">&lt;-</span> a3_class_names</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(a3_pte) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"model_"</span>, <span class="dv">1</span><span class="sc">:</span>a3_B)</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="co"># estimation of class prior probabilities </span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a><span class="co"># (= relative frequency of the class = mean of the indicator),</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="co"># the class conditional mean and the class conditional covariance):</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="co"># loop over classes</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (a3_k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>a3_K) { </span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Extract input observations belonging to class k</span></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>  a3_x_k <span class="ot">&lt;-</span> a3_tr[a3_tr[, <span class="dv">3</span>] <span class="sc">==</span> a3_k, <span class="dv">1</span><span class="sc">:</span>a3_D]</span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>  <span class="co"># eqivalent:</span></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>  <span class="co"># a3_x_k &lt;- a3_tr[a3_tr[, "y"] == a3_k,c("x1", "x2")]</span></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Number of observations belonging to class k</span></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>  a3_N_k <span class="ot">&lt;-</span> <span class="fu">nrow</span>(a3_x_k)</span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Estimate mixing coefficient = class prior probability</span></span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a>  a3_pi[a3_k] <span class="ot">&lt;-</span> a3_N_k <span class="sc">/</span> a3_N</span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Estimate class-conditional mean vector</span></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>  a3_mu[a3_k, ] <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(a3_x_k) <span class="co"># only input data (x1,x2)</span></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Centre the class-specific input observations</span></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>  a3_Z_k <span class="ot">&lt;-</span> <span class="fu">scale</span>(a3_x_k, <span class="at">center =</span> a3_mu[a3_k, ], <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Estimate class-conditional covariance matrix</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a>  a3_Sigma[, , a3_k] <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(a3_Z_k) <span class="sc">/</span> a3_N_k</span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a><span class="co"># extracting input variables (test input vectors)</span></span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>a3_X_test <span class="ot">&lt;-</span> a3_te[, <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>)]</span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate the joint densities (all classes for each observation)</span></span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (a3_k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>a3_K) {</span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>  a3_joint[, a3_k] <span class="ot">&lt;-</span></span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>    a3_pi[a3_k] <span class="sc">*</span> </span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dmvnorm</span>(a3_X_test, <span class="at">mean =</span> a3_mu[a3_k, ],<span class="at">sigma =</span> a3_Sigma[, , a3_k])</span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate the marginal densities</span></span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>a3_marginal <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(a3_joint)</span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate the posterior class probabilities (using Bayes' theorem)</span></span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>a3_p <span class="ot">&lt;-</span> a3_joint <span class="sc">/</span> a3_marginal <span class="co"># equal length vectors!</span></span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a><span class="co"># sanity checks</span></span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a><span class="fu">all</span>(</span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a>  <span class="co"># correct dimensions</span></span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">dim</span>(a3_p) <span class="sc">==</span> <span class="fu">c</span>(<span class="dv">3000</span>,<span class="dv">3</span>)), </span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a>  <span class="co"># all 0&lt;= p &lt;= 1</span></span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">range</span>(a3_p)[<span class="dv">1</span>]<span class="sc">&gt;=</span><span class="dv">0</span>) <span class="sc">&amp;</span> (<span class="fu">range</span>(a3_p)[<span class="dv">2</span>]<span class="sc">&lt;=</span><span class="dv">1</span>), </span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a>  <span class="co"># p for an observation sum to 1, for all observations</span></span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a>  <span class="co"># isTRUE() used since if not TRUE all.equal() returns a string</span></span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a>  <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fu">rowSums</span>(a3_p), <span class="fu">rep</span>(<span class="dv">1</span>, a3_M))), </span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a>  <span class="co"># no missing values</span></span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a>  <span class="sc">!</span><span class="fu">anyNA</span>(a3_p),</span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a>  <span class="co"># all values finite</span></span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a>  <span class="fu">all</span>(<span class="fu">is.finite</span>(a3_p)))</span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a><span class="co"># using the posterior class probabilities for predictions</span></span>
+<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a><span class="co"># ties.method = "first" for a deterministic classification</span></span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a>a3_y_pred <span class="ot">&lt;-</span> <span class="fu">max.col</span>(a3_p, <span class="at">ties.method =</span> <span class="st">"first"</span>)</span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a><span class="co"># misclassification rate</span></span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a>a3_MCE_test <span class="ot">&lt;-</span> <span class="fu">mean</span>(a3_te[, <span class="st">"y"</span>] <span class="sc">!=</span> a3_y_pred)</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a><span class="co"># confusion matrix test</span></span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a>a3_confusion <span class="ot">&lt;-</span> <span class="fu">table</span>( <span class="at">Actual =</span> a3_te[, <span class="st">"y"</span>], <span class="at">Predicted =</span> a3_y_pred)</span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a><span class="co"># class-specific MCE</span></span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a>a3_MCE_class <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span></span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a>  <span class="fu">diag</span>(a3_confusion) <span class="sc">/</span> <span class="fu">rowSums</span>(a3_confusion)</span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>a3_MCE_class_table <span class="ot">&lt;-</span> </span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a>  a3_MCE_class <span class="sc">|&gt;</span> </span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble_row</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_names</span>(a3_class_names)</span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a><span class="do">#################################################################################</span></span>
+<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a><span class="do">##### combined classifier #####</span></span>
+<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a><span class="do">#################################################################################</span></span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a>a3_classifier <span class="ot">&lt;-</span> <span class="cf">function</span>(a3_train, a3_test, <span class="at">a3_K =</span> <span class="dv">3</span>) {</span>
+<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Dimensions</span></span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a>  a3_N <span class="ot">&lt;-</span> <span class="fu">nrow</span>(a3_train)</span>
+<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a>  a3_M <span class="ot">&lt;-</span> <span class="fu">nrow</span>(a3_test)</span>
+<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a>  a3_D <span class="ot">&lt;-</span> <span class="fu">ncol</span>(a3_train) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Names</span></span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a>  a3_class_names <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"class_"</span>, <span class="dv">1</span><span class="sc">:</span>a3_K)</span>
+<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a>  a3_input_names <span class="ot">&lt;-</span> <span class="fu">colnames</span>(a3_train)[<span class="dv">1</span><span class="sc">:</span>a3_D]</span>
+<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Initialize model parameters</span></span>
+<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a>  a3_pi <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="at">length =</span> a3_K)</span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a>  a3_mu <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow =</span> a3_K, <span class="at">ncol =</span> a3_D)</span>
+<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a>  a3_Sigma <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="at">dim =</span> <span class="fu">c</span>(a3_D, a3_D, a3_K))</span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Learning the generative model</span></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (a3_k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>a3_K) {</span>
+<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Class-specific observations</span></span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a>    a3_x_k <span class="ot">&lt;-</span> a3_train[</span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a>      a3_train[, <span class="st">"y"</span>] <span class="sc">==</span> a3_k,</span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a>      a3_input_names,</span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a>      drop <span class="ot">=</span> <span class="cn">FALSE</span></span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a>    a3_N_k <span class="ot">&lt;-</span> <span class="fu">nrow</span>(a3_x_k)</span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Estimate class prior probability</span></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a>    a3_pi[a3_k] <span class="ot">&lt;-</span> a3_N_k <span class="sc">/</span> a3_N</span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Estimate class-conditional mean vector</span></span>
+<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a>    a3_mu[a3_k, ] <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(a3_x_k)</span>
+<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Centre the observations</span></span>
+<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a>    a3_Z_k <span class="ot">&lt;-</span> <span class="fu">scale</span>(a3_x_k, <span class="at">center =</span> a3_mu[a3_k, ], <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Estimate class-conditional covariance matrix</span></span>
+<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a>    a3_Sigma[, , a3_k] <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(a3_Z_k) <span class="sc">/</span> a3_N_k</span>
+<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Name the estimated parameters</span></span>
+<span id="cb4-224"><a href="#cb4-224" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>(a3_pi) <span class="ot">&lt;-</span> a3_class_names</span>
+<span id="cb4-225"><a href="#cb4-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-226"><a href="#cb4-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dimnames</span>(a3_mu) <span class="ot">&lt;-</span></span>
+<span id="cb4-227"><a href="#cb4-227" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(a3_class_names, a3_input_names)</span>
+<span id="cb4-228"><a href="#cb4-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-229"><a href="#cb4-229" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dimnames</span>(a3_Sigma) <span class="ot">&lt;-</span></span>
+<span id="cb4-230"><a href="#cb4-230" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(a3_input_names, a3_input_names, a3_class_names)</span>
+<span id="cb4-231"><a href="#cb4-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-232"><a href="#cb4-232" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Deriving the discriminative model</span></span>
+<span id="cb4-233"><a href="#cb4-233" aria-hidden="true" tabindex="-1"></a>  a3_X_test <span class="ot">&lt;-</span> a3_test[, a3_input_names, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb4-234"><a href="#cb4-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-235"><a href="#cb4-235" aria-hidden="true" tabindex="-1"></a>  a3_joint <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow =</span> a3_M, <span class="at">ncol =</span> a3_K)</span>
+<span id="cb4-236"><a href="#cb4-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">colnames</span>(a3_joint) <span class="ot">&lt;-</span> a3_class_names</span>
+<span id="cb4-237"><a href="#cb4-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-238"><a href="#cb4-238" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (a3_k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>a3_K) {</span>
+<span id="cb4-239"><a href="#cb4-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-240"><a href="#cb4-240" aria-hidden="true" tabindex="-1"></a>    a3_joint[, a3_k] <span class="ot">&lt;-</span></span>
+<span id="cb4-241"><a href="#cb4-241" aria-hidden="true" tabindex="-1"></a>      a3_pi[a3_k] <span class="sc">*</span></span>
+<span id="cb4-242"><a href="#cb4-242" aria-hidden="true" tabindex="-1"></a>      <span class="fu">dmvnorm</span>(</span>
+<span id="cb4-243"><a href="#cb4-243" aria-hidden="true" tabindex="-1"></a>        a3_X_test,</span>
+<span id="cb4-244"><a href="#cb4-244" aria-hidden="true" tabindex="-1"></a>        <span class="at">mean =</span> a3_mu[a3_k, ],</span>
+<span id="cb4-245"><a href="#cb4-245" aria-hidden="true" tabindex="-1"></a>        <span class="at">sigma =</span> a3_Sigma[, , a3_k]</span>
+<span id="cb4-246"><a href="#cb4-246" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb4-247"><a href="#cb4-247" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-248"><a href="#cb4-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-249"><a href="#cb4-249" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Marginal densities</span></span>
+<span id="cb4-250"><a href="#cb4-250" aria-hidden="true" tabindex="-1"></a>  a3_marginal <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(a3_joint)</span>
+<span id="cb4-251"><a href="#cb4-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-252"><a href="#cb4-252" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Posterior class probabilities</span></span>
+<span id="cb4-253"><a href="#cb4-253" aria-hidden="true" tabindex="-1"></a>  a3_p <span class="ot">&lt;-</span> a3_joint <span class="sc">/</span> a3_marginal</span>
+<span id="cb4-254"><a href="#cb4-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-255"><a href="#cb4-255" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Predict class labels</span></span>
+<span id="cb4-256"><a href="#cb4-256" aria-hidden="true" tabindex="-1"></a>  a3_y_pred <span class="ot">&lt;-</span> <span class="fu">max.col</span>(a3_p, <span class="at">ties.method =</span> <span class="st">"first"</span>)</span>
+<span id="cb4-257"><a href="#cb4-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-258"><a href="#cb4-258" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(a3_y_pred)</span>
+<span id="cb4-259"><a href="#cb4-259" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-260"><a href="#cb4-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-261"><a href="#cb4-261" aria-hidden="true" tabindex="-1"></a><span class="do">#################################################################################</span></span>
+<span id="cb4-262"><a href="#cb4-262" aria-hidden="true" tabindex="-1"></a><span class="do">##### bagging #####</span></span>
+<span id="cb4-263"><a href="#cb4-263" aria-hidden="true" tabindex="-1"></a><span class="do">#################################################################################</span></span>
+<span id="cb4-264"><a href="#cb4-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-265"><a href="#cb4-265" aria-hidden="true" tabindex="-1"></a><span class="do">##### bootstrap #####</span></span>
+<span id="cb4-266"><a href="#cb4-266" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12345</span>) <span class="co"># once!</span></span>
+<span id="cb4-267"><a href="#cb4-267" aria-hidden="true" tabindex="-1"></a>a3_boot_indices <span class="ot">&lt;-</span> </span>
+<span id="cb4-268"><a href="#cb4-268" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>a3_N, <span class="co"># all available indices in the training dataset</span></span>
+<span id="cb4-269"><a href="#cb4-269" aria-hidden="true" tabindex="-1"></a>  <span class="at">size =</span> a3_N <span class="sc">*</span> a3_B, <span class="co"># all indices * number of bootstrap datasets</span></span>
+<span id="cb4-270"><a href="#cb4-270" aria-hidden="true" tabindex="-1"></a>  <span class="at">replace =</span> <span class="cn">TRUE</span> <span class="co"># WITH replacement</span></span>
+<span id="cb4-271"><a href="#cb4-271" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb4-272"><a href="#cb4-272" aria-hidden="true" tabindex="-1"></a> <span class="fu">matrix</span>(<span class="at">nrow =</span> a3_N, <span class="at">ncol =</span> a3_B)</span>
+<span id="cb4-273"><a href="#cb4-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-274"><a href="#cb4-274" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(a3_boot_indices) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"bootstrap_"</span>, <span class="dv">1</span><span class="sc">:</span>a3_B)</span>
+<span id="cb4-275"><a href="#cb4-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-276"><a href="#cb4-276" aria-hidden="true" tabindex="-1"></a><span class="co"># create a tibble with B rows, one for each bootstrap set, </span></span>
+<span id="cb4-277"><a href="#cb4-277" aria-hidden="true" tabindex="-1"></a><span class="co"># a named list of indices and a named list of x1, x2, y triplets</span></span>
+<span id="cb4-278"><a href="#cb4-278" aria-hidden="true" tabindex="-1"></a>a3_boot_data <span class="ot">&lt;-</span></span>
+<span id="cb4-279"><a href="#cb4-279" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb4-280"><a href="#cb4-280" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3_bootstrap =</span> <span class="fu">colnames</span>(a3_boot_indices),</span>
+<span id="cb4-281"><a href="#cb4-281" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3_indices =</span> <span class="fu">asplit</span>(a3_boot_indices, <span class="at">MARGIN =</span> <span class="dv">2</span>)</span>
+<span id="cb4-282"><a href="#cb4-282" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-283"><a href="#cb4-283" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-284"><a href="#cb4-284" aria-hidden="true" tabindex="-1"></a>    <span class="co"># construct bootstrap training datasets</span></span>
+<span id="cb4-285"><a href="#cb4-285" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3_train =</span> <span class="fu">map</span>(</span>
+<span id="cb4-286"><a href="#cb4-286" aria-hidden="true" tabindex="-1"></a>      a3_indices,</span>
+<span id="cb4-287"><a href="#cb4-287" aria-hidden="true" tabindex="-1"></a>      \(a3_idx) a3_tr[a3_idx, , <span class="at">drop =</span> <span class="cn">FALSE</span>]),</span>
+<span id="cb4-288"><a href="#cb4-288" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-289"><a href="#cb4-289" aria-hidden="true" tabindex="-1"></a>    <span class="co"># add number of unique observations</span></span>
+<span id="cb4-290"><a href="#cb4-290" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3_n_unique =</span> <span class="fu">map_int</span>(</span>
+<span id="cb4-291"><a href="#cb4-291" aria-hidden="true" tabindex="-1"></a>      a3_indices,</span>
+<span id="cb4-292"><a href="#cb4-292" aria-hidden="true" tabindex="-1"></a>      \(a3_idx) <span class="fu">length</span>(<span class="fu">unique</span>(a3_idx))</span>
+<span id="cb4-293"><a href="#cb4-293" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb4-294"><a href="#cb4-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-295"><a href="#cb4-295" aria-hidden="true" tabindex="-1"></a>    <span class="co"># add proportion of unique observations</span></span>
+<span id="cb4-296"><a href="#cb4-296" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3_prop_unique =</span> a3_n_unique <span class="sc">/</span> a3_N,</span>
+<span id="cb4-297"><a href="#cb4-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-298"><a href="#cb4-298" aria-hidden="true" tabindex="-1"></a>    <span class="co"># add absolute class frequencies</span></span>
+<span id="cb4-299"><a href="#cb4-299" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3_class_counts =</span> <span class="fu">map</span>(</span>
+<span id="cb4-300"><a href="#cb4-300" aria-hidden="true" tabindex="-1"></a>      a3_train,</span>
+<span id="cb4-301"><a href="#cb4-301" aria-hidden="true" tabindex="-1"></a>      \(a3_dat) <span class="fu">table</span>(</span>
+<span id="cb4-302"><a href="#cb4-302" aria-hidden="true" tabindex="-1"></a>        <span class="fu">factor</span>(a3_dat[, <span class="st">"y"</span>], <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span>a3_K))),</span>
+<span id="cb4-303"><a href="#cb4-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-304"><a href="#cb4-304" aria-hidden="true" tabindex="-1"></a>    <span class="co"># add relative class frequencies</span></span>
+<span id="cb4-305"><a href="#cb4-305" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3_class_props =</span> <span class="fu">map</span>(</span>
+<span id="cb4-306"><a href="#cb4-306" aria-hidden="true" tabindex="-1"></a>      a3_class_counts,</span>
+<span id="cb4-307"><a href="#cb4-307" aria-hidden="true" tabindex="-1"></a>      prop.table),</span>
+<span id="cb4-308"><a href="#cb4-308" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-309"><a href="#cb4-309" aria-hidden="true" tabindex="-1"></a>    <span class="co"># learn classifiers and predict class labels</span></span>
+<span id="cb4-310"><a href="#cb4-310" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3_predictions =</span> <span class="fu">map</span>(</span>
+<span id="cb4-311"><a href="#cb4-311" aria-hidden="true" tabindex="-1"></a>      a3_train,</span>
+<span id="cb4-312"><a href="#cb4-312" aria-hidden="true" tabindex="-1"></a>      a3_classifier,</span>
+<span id="cb4-313"><a href="#cb4-313" aria-hidden="true" tabindex="-1"></a>      <span class="at">a3_test =</span> a3_te,</span>
+<span id="cb4-314"><a href="#cb4-314" aria-hidden="true" tabindex="-1"></a>      <span class="at">a3_K =</span> a3_K),</span>
+<span id="cb4-315"><a href="#cb4-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-316"><a href="#cb4-316" aria-hidden="true" tabindex="-1"></a>    <span class="co"># test MCEs</span></span>
+<span id="cb4-317"><a href="#cb4-317" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3_MCE =</span> <span class="fu">map_dbl</span>(</span>
+<span id="cb4-318"><a href="#cb4-318" aria-hidden="true" tabindex="-1"></a>      a3_predictions,</span>
+<span id="cb4-319"><a href="#cb4-319" aria-hidden="true" tabindex="-1"></a>      \(a3_pred) <span class="fu">mean</span>(a3_pred <span class="sc">!=</span> a3_te[, <span class="st">"y"</span>]))) <span class="sc">|&gt;</span></span>
+<span id="cb4-320"><a href="#cb4-320" aria-hidden="true" tabindex="-1"></a>  <span class="co"># make the proportions explicit in own columns</span></span>
+<span id="cb4-321"><a href="#cb4-321" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest_wider</span>(</span>
+<span id="cb4-322"><a href="#cb4-322" aria-hidden="true" tabindex="-1"></a>    a3_class_props,</span>
+<span id="cb4-323"><a href="#cb4-323" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_sep =</span> <span class="st">"_"</span>)</span>
+<span id="cb4-324"><a href="#cb4-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-325"><a href="#cb4-325" aria-hidden="true" tabindex="-1"></a>a3_boot_summary <span class="ot">&lt;-</span></span>
+<span id="cb4-326"><a href="#cb4-326" aria-hidden="true" tabindex="-1"></a>  a3_boot_data <span class="sc">|&gt;</span></span>
+<span id="cb4-327"><a href="#cb4-327" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb4-328"><a href="#cb4-328" aria-hidden="true" tabindex="-1"></a>    a3_bootstrap,</span>
+<span id="cb4-329"><a href="#cb4-329" aria-hidden="true" tabindex="-1"></a>    a3_n_unique,</span>
+<span id="cb4-330"><a href="#cb4-330" aria-hidden="true" tabindex="-1"></a>    a3_prop_unique,</span>
+<span id="cb4-331"><a href="#cb4-331" aria-hidden="true" tabindex="-1"></a>    <span class="fu">starts_with</span>(<span class="st">"a3_class_props_"</span>),</span>
+<span id="cb4-332"><a href="#cb4-332" aria-hidden="true" tabindex="-1"></a>    a3_MCE</span>
+<span id="cb4-333"><a href="#cb4-333" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb4-334"><a href="#cb4-334" aria-hidden="true" tabindex="-1"></a>  magrittr<span class="sc">::</span><span class="fu">set_colnames</span>(<span class="fu">c</span>(<span class="st">"Bootstrap"</span>, <span class="st">"Unique (n)"</span>, <span class="st">"Unique (prop)"</span>,</span>
+<span id="cb4-335"><a href="#cb4-335" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Class 1 (prop)"</span>, <span class="st">"Class 2 (prop)"</span> ,<span class="st">"Class 3 (prop)"</span>, <span class="st">"MCE"</span>))</span>
+<span id="cb4-336"><a href="#cb4-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-337"><a href="#cb4-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-338"><a href="#cb4-338" aria-hidden="true" tabindex="-1"></a><span class="co"># collecting prediction columns</span></span>
+<span id="cb4-339"><a href="#cb4-339" aria-hidden="true" tabindex="-1"></a>a3_pte <span class="ot">&lt;-</span> <span class="fu">do.call</span>(cbind, a3_boot_data<span class="sc">$</span>a3_predictions)</span>
+<span id="cb4-340"><a href="#cb4-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-341"><a href="#cb4-341" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(a3_pte) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"model_"</span>, <span class="dv">1</span><span class="sc">:</span>a3_B)</span>
+<span id="cb4-342"><a href="#cb4-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-343"><a href="#cb4-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-344"><a href="#cb4-344" aria-hidden="true" tabindex="-1"></a><span class="co"># helper function that returns the mode/majority of a vector </span></span>
+<span id="cb4-345"><a href="#cb4-345" aria-hidden="true" tabindex="-1"></a><span class="co"># (generic code provided)</span></span>
+<span id="cb4-346"><a href="#cb4-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-347"><a href="#cb4-347" aria-hidden="true" tabindex="-1"></a>a3_getmode <span class="ot">&lt;-</span> <span class="cf">function</span>(a3_v) {</span>
+<span id="cb4-348"><a href="#cb4-348" aria-hidden="true" tabindex="-1"></a>a3_uniqv <span class="ot">&lt;-</span> <span class="fu">unique</span>(a3_v)</span>
+<span id="cb4-349"><a href="#cb4-349" aria-hidden="true" tabindex="-1"></a>a3_uniqv[<span class="fu">which.max</span>(<span class="fu">tabulate</span>(<span class="fu">match</span>(a3_v, a3_uniqv)))]</span>
+<span id="cb4-350"><a href="#cb4-350" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-351"><a href="#cb4-351" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-352"><a href="#cb4-352" aria-hidden="true" tabindex="-1"></a>a3_y_pred_bag <span class="ot">&lt;-</span></span>
+<span id="cb4-353"><a href="#cb4-353" aria-hidden="true" tabindex="-1"></a>  a3_pte <span class="sc">|&gt;</span></span>
+<span id="cb4-354"><a href="#cb4-354" aria-hidden="true" tabindex="-1"></a>  <span class="fu">asplit</span>(<span class="at">MARGIN =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-355"><a href="#cb4-355" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map_int</span>(a3_getmode)</span>
+<span id="cb4-356"><a href="#cb4-356" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-357"><a href="#cb4-357" aria-hidden="true" tabindex="-1"></a>a3_MCE_bag <span class="ot">&lt;-</span> </span>
+<span id="cb4-358"><a href="#cb4-358" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(a3_y_pred_bag <span class="sc">!=</span> a3_te[, <span class="st">"y"</span>])</span>
+<span id="cb4-359"><a href="#cb4-359" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-360"><a href="#cb4-360" aria-hidden="true" tabindex="-1"></a><span class="co"># comparison table</span></span>
+<span id="cb4-361"><a href="#cb4-361" aria-hidden="true" tabindex="-1"></a>a3_MCE_comparison <span class="ot">&lt;-</span></span>
+<span id="cb4-362"><a href="#cb4-362" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb4-363"><a href="#cb4-363" aria-hidden="true" tabindex="-1"></a>    <span class="at">Model =</span> <span class="fu">c</span>(</span>
+<span id="cb4-364"><a href="#cb4-364" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Original classifier"</span>,</span>
+<span id="cb4-365"><a href="#cb4-365" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Mean individual bootstrap classifier"</span>,</span>
+<span id="cb4-366"><a href="#cb4-366" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bagged classifier"</span></span>
+<span id="cb4-367"><a href="#cb4-367" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb4-368"><a href="#cb4-368" aria-hidden="true" tabindex="-1"></a>    <span class="at">MCE =</span> <span class="fu">c</span>(a3_MCE_test, <span class="fu">mean</span>(a3_boot_data<span class="sc">$</span>a3_MCE), a3_MCE_bag))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 </section>
 
