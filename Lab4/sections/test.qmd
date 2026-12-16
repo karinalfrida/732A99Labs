@@ -1,0 +1,6 @@
+---
+title: "Figure test"
+format: pdf
+---
+
+![Data overview.](figures/a3_fig1.pdf){width=80%}

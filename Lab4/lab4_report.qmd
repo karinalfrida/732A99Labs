@@ -18,9 +18,9 @@ format:
   html:
     toc: true
 execute:
-    echo: true          # (false in final version)
-    warning: true       # (false in final version)
-    message: true       # (false in final version)
+    echo: false          # (false in final version)
+    warning: false       # (false in final version)
+    message: false       # (false in final version)
 ---
 
 \makereportfrontpage
@@ -58,7 +58,8 @@ library(mvtnorm)
 
 # Statement of Contribution
 
-TODO
+In Assignment 1, Jonas Hautamäki Bengston was primarily responsible for both the code implementation and the written report. Jonas Danielsson was responsible for the code implementation and report for Assignment 2,
+while Kerstin Arbring was responsible for the corresponding work in Assignment 3.
 
 # Reference
 
