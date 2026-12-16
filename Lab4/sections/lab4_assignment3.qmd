@@ -244,6 +244,7 @@ a3_confusion |>
 ```{r}
 #| label: tbl-class-specific-mce
 #| tbl-cap: "Class-specific error rates"
+#| ECHO: false
 
 a3_MCE_class_table |> 
   knitr::kable()

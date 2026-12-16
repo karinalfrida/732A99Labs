@@ -37,18 +37,22 @@ plot(a3_dat1,xlim=c(-10,15),ylim=c(-10,15))
 points(a3_dat2,col="red")
 points(a3_dat3,col="blue")
 
-# plot (and save the plot as pdf)
 # Plot (and save the plot as PNG)
 png("figures/a3_fig1.png",
     width = 6, height = 6, units = "in", res = 300,
     bg = "white")
 
-plot(a3_dat1, xlim = c(-10, 15), ylim = c(-10, 15),
-     xlab = "x1", ylab = "x2",
+plot(a3_dat1[,1], a3_dat1[,2],
+     xlim = c(-10, 15),
+     ylim = c(-10, 15),
+     xlab = "",
+     ylab = "",
      col = adjustcolor("black", alpha.f = 0.54))
 
 points(a3_dat2, col = adjustcolor("red", alpha.f = 0.4))
 points(a3_dat3, col = adjustcolor("blue", alpha.f = 0.4))
+
+title(xlab = "x1", ylab = "x2")
 
 dev.off()
 

@@ -18,9 +18,9 @@ format:
   html:
     toc: true
 execute:
-    echo: true          # (false in final version)
-    warning: true       # (false in final version)
-    message: true       # (false in final version)
+    echo: false          # (false in final version)
+    warning: false       # (false in final version)
+    message: false       # (false in final version)
 ---
 
 \makereportfrontpage
