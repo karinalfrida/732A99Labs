@@ -1,7 +1,19 @@
-<!-- Assignment 4: Theory. Each answer is at most five sentences and gives the page numbers in the course book (MLFC). -->
+<!-- Assignment 4: Theory. -->
 
 ## In an ensemble model, is it true that the larger the number $B$ of ensemble members the more flexible the ensemble model?
 
+Not in general, it depends on how the ensemble members are combined. In bagging, increasing the number of ensemble members $B$ reduces the variance of the model without increasing flexibility. In contrast, in boosting, each additional ensemble member is trained to correct errors made by previous members, which can increase flexibility of the model. Thus, the effect of increasing $B$ on flexibility depends on the ensemble method used.
+
+The preliminary 2026 PDF version of the book (Lindholm et al. 2022) describes this on pages 197 and 210.
+
 ## In AdaBoost, what is the loss function used to train the boosted classifier at each iteration?
 
+AdaBoost uses the exponential loss function $L(y, f(x)) = \exp(-y f(x))$, where $y \in \{-1, 1\}$ and $f(x)$ is the weighted sum of the individual classifiers. At each iteration, the algorithm minimizes this loss function to determine the weights of the classifiers and the importance of each training sample.
+
+The preliminary 2026 PDF version of the book (Lindholm et al. 2022) describes this on page 205, equation (8.5). With further explanation ranging from pages 205–206 equation (8.6) to equation (8.11).
+
 ## How would you use cross-validation to select the number of components (or clusters) in unsupervised learning of GMMs?
+
+Divide the observations into $k$ folds and consider candidate values for the number of components $M$. For each candidate, fit a Gaussian mixture model (GMM) using $k-1$ folds and calculate the log-likelihood of the observations in the remaining fold using the estimated parameters. Repeat this process for each fold and average the log-liklihoods across folds. Select the number of components $M$ that has the highest average. Finally, refit selected model using all data.
+
+The preliminary 2026 PDF version of the book (Lindholm et al. 2022) describes $k$-fold cross-validation on pages 72–73 and the selection of the number of mixture components using held-out likelihood on page 296.
