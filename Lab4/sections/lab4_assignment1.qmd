@@ -2,5 +2,60 @@
 
 ```{r}
 #| include: false
-source("R/lab4_assignment1.R")
+# Run the assignment 1 script in its own environment so that its variable
+# names cannot collide with the other assignments.
+a1 <- new.env()
+sys.source("R/lab4_assignment1.R", envir = a1)
+
+a1_mean <- function(name, trees) {
+  r <- a1$results
+  sprintf("%.3f", r$Mean[r$Dataset == name & r$Trees == trees])
+}
 ```
+
+Random forests with 1, 10 and 100 trees were learned with `randomForest()` for three classification problems, where $Y$ is binary and $X_1, X_2 \sim U(0, 1)$:
+
+- **Diagonal:** $y = 1$ if $x_1 < x_2$ (`nodesize = 25`),
+- **Half:** $y = 1$ if $x_1 < 0.5$ (`nodesize = 25`),
+- **Checkerboard:** $y = 1$ if both $x_1$ and $x_2$ are on the same side of $0.5$ (`nodesize = 12`).
+
+For each problem, 1000 training datasets of size 100 were generated. A random forest was learned from each, and its misclassification error was computed on the same test dataset of size 1000, produced with `set.seed(1234)` as in the instructions. The test datasets are shown in @fig-a1-data.
+
+```{r}
+#| label: fig-a1-data
+#| echo: false
+#| fig-cap: "The three test datasets. The colour shows the class."
+#| fig-width: 9
+#| fig-height: 3.3
+#| fig-pos: 'H'
+a1$plot_test_data()
+```
+
+@tbl-a1-results shows the mean and variance of the misclassification errors over the 1000 training datasets.
+
+```{r}
+#| label: tbl-a1-results
+#| echo: false
+#| tbl-cap: "Mean and variance of the test misclassification error over 1000 training datasets."
+knitr::kable(
+  data.frame(Dataset  = a1$results$Dataset,
+             Trees    = a1$results$Trees,
+             Mean     = sprintf("%.4f", a1$results$Mean),
+             Variance = formatC(a1$results$Variance, format = "e", digits = 2)),
+  align = "lrrr"
+)
+```
+
+## Effect of the number of trees
+
+For all three problems, both the mean and the variance of the error decrease as the number of trees grows. For the diagonal problem, the mean error falls from `r a1_mean("x1 < x2", 1)` with one tree to `r a1_mean("x1 < x2", 10)` with 10 trees and `r a1_mean("x1 < x2", 100)` with 100 trees.
+
+A single tree, learned from a bootstrap sample of only 100 points, has a high variance: its splits depend strongly on which points happen to be drawn. A random forest predicts by majority vote over many such trees. Since the trees are trained on different bootstrap samples and choose split variables at random, their errors are only partly correlated and partly cancel out when averaged. Averaging reduces the variance of the prediction without increasing its bias, so the mean error decreases. The improvement levels off, since the variance of an average of correlated trees cannot fall below $\rho\sigma^2$, where $\rho$ is the correlation between the trees and $\sigma^2$ the variance of a single tree. This is why the gain from 10 to 100 trees is much smaller than the gain from 1 to 10 trees.
+
+## Why the checkerboard problem is easier than the diagonal one
+
+With 100 trees, the mean error is `r a1_mean("Checkerboard", 100)` for the checkerboard problem, compared with `r a1_mean("x1 < x2", 100)` for the diagonal problem, even though the checkerboard has a more complicated structure.
+
+The reason is the shape of the decision boundary. A decision tree splits on one variable at a time, so its decision boundary consists of horizontal and vertical line segments. The checkerboard boundary is exactly of this kind: it consists of the lines $x_1 = 0.5$ and $x_2 = 0.5$, which a tree can represent exactly with a few splits. The diagonal boundary $x_1 = x_2$ is not aligned with the axes, so a tree can only approximate it with a staircase of small steps. With 100 training points and `nodesize = 25`, each tree has only a few leaves, so the staircase is coarse. Averaging many trees smooths the staircase, but some error near the diagonal remains, which is a bias that more trees cannot remove.
+
+A single tree performs badly on the checkerboard (`r a1_mean("Checkerboard", 1)`), since a split on only $x_1$ or only $x_2$ does not separate the classes on its own, so the first split is hard to find from a small sample. With many trees, and the smaller `nodesize = 12` that allows deeper trees, the forest finds both splits reliably and the error becomes small. The half problem, whose boundary is a single vertical line, is the easiest of the three, with a mean error of `r a1_mean("x1 < 0.5", 100)` with 100 trees.
